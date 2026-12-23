@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBE HUB KENYA - Mwalimu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<div class="badge">100/= PER TERM - UNLIMITED ACCESS</div>
+<h1>CBE HUB KENYA - MWALIMU</h1>
+<p>Lesson Plans - Schemes - Exams - Grade 1-9</p>
+</header>
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('lesson',this)">Lesson Plan</button>
+<button onclick="show('maker',this)">Scheme</button>
+<button onclick="show('exam',this)">Exam Maker</button>
+<button onclick="show('resources',this)">Resources</button>
+<button onclick="show('books',this)">Books</button>
+</nav>
+<div class="container">
+<div id="home">
+<div class="card" id="payCard" style="border:3px solid #ffcc00;background:#fffbe6">
+<h2>Unlock Full Access - Only 100/= Per Term!</h2>
+<p>You have 1 FREE Lesson Plan. Unlock UNLIMITED.</p>
+<label>Your Phone Number (M-Pesa Number)</label>
+<input id="teacherPhone" placeholder="e.g. 0712345678">
+<button class="btn" style="background:#25D366" onclick="requestPayment()">SEND ME PAYMENT REQUEST - 100/=</button>
+<p id="payMsg" style="text-align:center;font-weight:bold"></p>
+<label>Unlock Code (After you pay)</label>
+<input id="unlockCode" placeholder="e.g. CBE100">
+<button class="btn" onclick="unlockSite()">UNLOCK NOW</button>
+<p style="font-size:12px;text-align:center">Or pay manually: Paybill 400200 Acc 1120152 - 100/= | WhatsApp: 0712378189</p>
+</div>
+<div class="card hero"><h2>Karibu Mwalimu! No More Sunday Night Stress!</h2>
+<p>Make your Lesson Plan, Scheme and Exam in 2 minutes. Correct KICD CBE Format.</p>
+<button class="btn" onclick="show('lesson',document.querySelectorAll('nav button')[1])">START NOW</button>
+</div>
+</div>
+<div id="lesson" style="display:none">
+<div class="card"><h2>Lesson Plan Generator - Correct CBE Format</h2>
+<label>School</label><input id="lSchool" placeholder="e.g. Litein Primary">
+<label>Teacher Name</label><input id="lTeacher" placeholder="e.g. Mr. Loyd">
+<label>Grade</label><select id="lGrade"></select>
+<label>Subject</label><select id="lSubject"></select>
+<label>Topic / Strand</label><input id="lTopic" placeholder="e.g. Photosynthesis">
+<label>Duration</label><select id="lTime"><option>30 Minutes</option><option>35 Minutes</option><option selected>40 Minutes</option><option>80 Minutes - Double</option></select>
+<button class="btn" onclick="generateLesson()">GENERATE LESSON PLAN</button>
+</div><div id="lessonOutput"></div>
+</div>
+<div id="maker" style="display:none">
+<div class="card"><h2>Scheme of Work Maker - Correct CBE Format</h2>
+<label>School</label><input id="school" placeholder="e.g. Litein Primary">
+<label>Teacher</label><input id="teacher" placeholder="e.g. Mr. Loyd">
+<label>Grade</label><select id="grade"></select>
+<label>Subject</label><select id="subject"></select>
+<label>Term</label><select id="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<button class="btn" onclick="generate()">Generate Scheme</button>
+</div><div id="output"></div>
+</div>
+<div id="exam" style="display:none">
+<div class="card"><h2>Exam Generator + Marking Scheme</h2>
+<label>School</label><input id="eSchool" placeholder="e.g. Litein Primary">
+<label>Grade</label><select id="eGrade"></select>
+<label>Subject</label><select id="eSubject"></select>
+<label>Term</label><select id="eTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Number of Questions</label><select id="eNum"><option>10 Questions</option><option>20 Questions</option><option>30 Questions</option></select>
+<button class="btn" onclick="generateExam()">GENERATE EXAM + ANSWERS</button>
+</div><div id="examOutput"></div>
+</div>
+<div id="resources" style="display:none"><div class="card"><h2>Free Resources</h2><div id="resourceList"></div></div></div>
+<div id="books" style="display:none"><div class="card"><h2>Course Books</h2><div id="bookList"></div></div></div>
+</div>
+<footer>CBE Hub Kenya - Made by a Teacher, For Teachers<br><button class="btn" style="width:auto;padding:10px 20px" onclick="shareWhatsApp()">Share to WhatsApp</button></footer>
+<script src="script.js"></script>
+</body>
+</html>
