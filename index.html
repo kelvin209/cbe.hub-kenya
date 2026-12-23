@@ -1,84 +1,81 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CBE HUB KENYA - Lesson Plans, Schemes, Exams</title>
+<title>CBE HUB KENYA</title>
 <style>
-body{font-family:Arial;margin:0;background:#f4f6f8}header{background:#0a7a42;color:#fff;padding:18px;text-align:center}header h1{margin:0}
+body{font-family:Arial;margin:0;background:#f4f6f8}header{background:#0a7a42;color:#fff;padding:18px;text-align:center}
 nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;padding:10px;position:sticky;top:0;box-shadow:0 2px 5px #ddd}
 nav button{padding:12px 16px;border:none;background:#0a7a42;color:#fff;border-radius:20px;font-weight:bold;cursor:pointer;font-size:15px}
 section{max-width:950px;margin:15px auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .card{border:2px solid #0a7a42;border-radius:10px;padding:14px;text-align:center;cursor:pointer;background:#f9fffb}
 .card b{color:#0a7a42}
-input,select,textarea{width:100%;padding:14px;margin:6px 0;border:2px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
-.btn{background:#0a7a42;color:#fff;border:none;padding:15px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer;font-size:17px}
+input,select{width:100%;padding:14px;margin:6px 0;border:2px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
 .bigTap{background:#0a7a42;color:#fff;padding:16px;border-radius:10px;text-align:center;font-weight:bold;font-size:18px;cursor:pointer;margin-top:10px}
 .paybox{background:#fff8e1;border:2px solid #ffca28;padding:15px;border-radius:10px;text-align:center}
+#mainContent{display:none}
+#lockScreen{display:block}
 </style></head>
 <body>
-<header><h1>🇰🇪 CBE HUB KENYA</h1><p>Lesson Plans • Schemes • Exams • Grade 1-9 • CBC Aligned</p></header>
-<nav><button onclick="show('home')">Home</button><button onclick="show('lesson')">Lesson Plan</button><button onclick="show('scheme')">Scheme</button><button onclick="show('exam')">Exam Maker</button><button onclick="show('resources')">Resources</button><button onclick="show('books')">Books</button></nav>
+<header><h1>🇰🇪 CBE HUB KENYA</h1><p>Lesson Plans • Schemes • Exams • Grade 1-9</p></header>
 
-<section id="home">
-<h2>Welcome Mwalimu! 👋</h2>
-<p>Get CBC Lesson Plans, Schemes of Work, Exams & Course Books for Grade 1-9. All follow KICD Curriculum Design.</p>
-<div class="paybox"><b>🔓 UNLOCK ALL - 100/= Only</b><br><br>
-<b>STEP 1: PAY VIA CO-OP TILL</b><br>
+<!-- LOCK SCREEN - SHOWS FIRST -->
+<div id="lockScreen" style="max-width:950px;margin:15px auto;background:#fff;padding:20px;border-radius:12px">
+<h2 style="text-align:center">🔒 CBE HUB KENYA - LOCKED</h2>
+<p style="text-align:center">Pay 100/= to unlock all Resources, Schemes, Lesson Plans, Exams & Books</p>
+<div class="paybox">
+<b>STEP 1: PAY VIA CO-OP TILL</b><br><br>
 Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 <input id="phoneInput" placeholder="Your M-PESA number e.g 0712 378 189">
 <div class="bigTap" onclick="requestPrompt()">📲 TAP TO SEND ME PAYMENT PROMPT FROM TILL</div>
-<small>We get your number on WhatsApp → We initiate prompt from Co-op Till App → You enter M-PESA PIN</small><br><br>
+<small>We initiate prompt from Co-op Till App → You enter M-PESA PIN</small><br><br>
 <b>STEP 2: ENTER CODE TO OPEN</b><br>
 <input id="code" placeholder="Enter Code e.g CBE100">
 <div class="bigTap" onclick="unlockSite()">🔓 TAP HERE TO OPEN WITH CODE</div>
 <p>Test Code: <b>CBE100</b></p>
-<a href="https://wa.me/254712378189?text=Hi%20CBE%20HUB%2C%20I%20paid%20100%20to%20Paybill%20400200" style="display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:8px;font-weight:bold;text-decoration:none;font-size:17px">📲 WHATSAPP US - 0712 378 189</a>
+<a href="https://wa.me/254712378189?text=Hi%20CBE%20HUB%2C%20I%20paid%20100" style="display:block;background:#25D366;color:#fff;text-align:center;padding:15px;border-radius:8px;font-weight:bold;text-decoration:none">📲 WHATSAPP US - 0712 378 189</a>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:15px;text-align:center">
-<div style="background:#e8f5e9;padding:12px;border-radius:10px"><b>📝 Lesson Plans</b><br><small>CBC Format</small></div>
-<div style="background:#e3f2fd;padding:12px;border-radius:10px"><b>📅 Schemes</b><br><small>Term 1-3</small></div>
-<div style="background:#fff3e0;padding:12px;border-radius:10px"><b>📚 Books</b><br><small>Grade 1-9</small></div>
 </div>
-</section>
+
+<!-- MAIN CONTENT - HIDDEN UNTIL UNLOCK -->
+<div id="mainContent">
+<nav><button onclick="show('home')">Home</button><button onclick="show('lesson')">Lesson Plan</button><button onclick="show('scheme')">Scheme</button><button onclick="show('exam')">Exam Maker</button><button onclick="show('resources')">Resources</button><button onclick="show('books')">Books</button></nav>
+
+<section id="home"><h2>Welcome Mwalimu! 👋 ✅ UNLOCKED</h2><p>All resources are now OPEN. Choose from top menu.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center">
+<div style="background:#e8f5e9;padding:15px;border-radius:10px" onclick="show('lesson')"><b>📝 Lesson Plans</b><br><small>Tap to Open</small></div>
+<div style="background:#e3f2fd;padding:15px;border-radius:10px" onclick="show('scheme')"><b>📅 Schemes</b><br><small>Tap to Open</small></div>
+<div style="background:#fff3e0;padding:15px;border-radius:10px" onclick="show('books')"><b>📚 Books</b><br><small>Tap to Open</small></div>
+<div style="background:#f3e5f5;padding:15px;border-radius:10px" onclick="show('exam')"><b>📝 Exam Maker</b><br><small>Tap to Open</small></div>
+<div style="background:#e0f2f1;padding:15px;border-radius:10px" onclick="show('resources')"><b>📂 Resources</b><br><small>Tap to Open</small></div>
+<div style="background:#ffebee;padding:15px;border-radius:10px" onclick="lockAgain()"><b>🔒 Lock Again</b><br><small>Tap to Lock</small></div>
+</div></section>
 
 <section id="lesson" style="display:none"><h3>📝 Lesson Plan Generator</h3>
 <label>Class:</label><select id="lpClass"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<label>Subject:</label><input id="lpSubject" placeholder="e.g Mathematics">
-<label>Topic:</label><input id="lpTopic" placeholder="e.g Numbers">
+<label>Subject:</label><input id="lpSubject" placeholder="e.g Mathematics"><label>Topic:</label><input id="lpTopic" placeholder="e.g Numbers">
 <div class="bigTap" onclick="genLesson()">GENERATE LESSON PLAN</div><div id="lpOut" style="margin-top:12px"></div></section>
 
 <section id="scheme" style="display:none"><h3>📅 Scheme of Work Generator</h3>
 <label>Class:</label><select><option>Grade 1</option><option>Grade 4</option><option>Grade 7</option><option>Grade 9</option></select>
-<label>Subject:</label><input placeholder="e.g English">
-<label>Term:</label><select><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Subject:</label><input placeholder="e.g English"><label>Term:</label><select><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
 <div class="bigTap" onclick="alert('Scheme generated! 13 Weeks - CBC Aligned')">GENERATE SCHEME</div></section>
 
 <section id="exam" style="display:none"><h3>📝 Exam Maker - Follows CBC Curriculum Design</h3>
 <label>Class:</label><select id="exClass" onchange="updateSubjects()"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<label>Subject (Changes with Class):</label><select id="exSubject"></select>
-<label>Strand / Topic (From Curriculum Design):</label><select id="exTopic"></select>
+<label>Subject:</label><select id="exSubject"></select><label>Strand / Topic:</label><select id="exTopic"></select>
 <label>Term:</label><select><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
-<label>Questions:</label><select><option>10 Questions</option><option>20 Questions</option><option>30 Questions</option></select>
 <div class="bigTap" onclick="makeExam()">GENERATE EXAM</div><div id="examOut" style="margin-top:15px;border:1px dashed #0a7a42;padding:12px"></div></section>
 
-<section id="resources" style="display:none"><h3>📂 Free Resources</h3><p>• CBC Curriculum Designs PDF<br>• Lesson Plan Templates<br>• Schemes Templates<br>• Report Card Templates</p><div class="bigTap" onclick="window.open('https://wa.me/254712378189?text=I%20want%20Free%20Resources','_blank')">GET ON WHATSAPP</div></section>
+<section id="resources" style="display:none"><h3>📂 Resources</h3><p>• CBC Curriculum Designs PDF<br>• Lesson Plan Templates<br>• Schemes Templates<br>• Report Card Templates</p><div class="bigTap" onclick="window.open('https://wa.me/254712378189?text=I%20want%20Resources','_blank')">GET ON WHATSAPP</div></section>
 
 <section id="books" style="display:none"><h3>📚 Course Books - Tap Any Book to Order</h3>
-<label>Filter by Class:</label><select id="gradeFilter" onchange="renderBooks()"><option value="All">All Classes</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<div class="grid" id="bookGrid"></div>
-<p style="text-align:center">Pay: Paybill <b>400200</b> Account <b>1120152</b> - 100/= per book • WhatsApp <b>0712 378 189</b></p></section>
+<label>Filter:</label><select id="gradeFilter" onchange="renderBooks()"><option value="All">All Classes</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<div class="grid" id="bookGrid"></div></section>
+</div>
 
 <script>
-function show(id){document.querySelectorAll('section').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
-function requestPrompt(){let p=document.getElementById('phoneInput').value;if(!p){alert('Enter your phone number first');return;}window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, please send me payment prompt to: '+p+' for 100/= Paybill 400200'),' _blank');alert('Request sent! We will initiate prompt from Co-op Till App. Wait for M-PESA pop-up.')}
-function unlockSite(){let c=document.getElementById('code').value.trim().toUpperCase();if(c==='CBE100'||c==='LOY100'||c==='CBE-TERM1'||c==='TEST123'||c==='FREE2026'){alert('✅ UNLOCKED! Site is now OPEN. Welcome Mwalimu!');document.getElementById('code').style.border='3px solid green';}else{alert('Wrong code. Pay 100/= to Paybill 400200 Acc 1120152 then WhatsApp 0712 378 189 for code.')}} 
-function genLesson(){let c=document.getElementById('lpClass').value,s=document.getElementById('lpSubject').value||'Subject',t=document.getElementById('lpTopic').value||'Topic';document.getElementById('lpOut').innerHTML=`<h4>${c} - ${s} - ${t}</h4><p><b>Competency:</b> Communication & Collaboration<br><b>Strand:</b> ${t}<br><b>Learning Outcomes:</b> By end of lesson learner should...<br><b>Introduction (5 min):</b> ...<br><b>Development (25 min):</b> ...<br><b>Conclusion (5 min):</b> ...<br><b>Assessment:</b> ...</p>`}
-const subjects={"Grade 1":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],"Grade 2":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],"Grade 3":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts","Hygiene"],"Grade 4":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],"Grade 5":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],"Grade 6":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],"Grade 7":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],"Grade 8":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],"Grade 9":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education","Computer Science"]};
-const topics={"English":["Listening & Speaking","Reading","Grammar","Writing","Comprehension"],"Kiswahili":["Kusikiliza na Kuzungumza","Kusoma","Sarufi","Kuandika"],"Mathematics":["Numbers","Measurement","Geometry","Algebra","Data Handling"],"Integrated Science":["Scientific Investigation","Living Things","Matter","Energy","Earth & Space"],"Social Studies":["People & Population","Culture","Resources","Governance"],"Science & Technology":["Living Things","Matter","Energy","Earth & Space"],"Pre-Technical Studies":["Communication","Materials","Tools","Drawing"],"Agriculture":["Crop Production","Livestock","Soil","Conservation"],"Computer Science":["Computer Systems","Data Handling","Coding","Internet Safety"]};
-let allBooks=[];for(let g in subjects){subjects[g].forEach(s=>{allBooks.push({grade:g,subject:s})})}
-function renderBooks(){let f=document.getElementById('gradeFilter').value;let list=allBooks.filter(b=>f==='All'||b.grade===f);document.getElementById('bookGrid').innerHTML=list.map(b=>`<div class="card" onclick="orderBook('${b.subject} ${b.grade}')"><div style="font-size:35px">📘</div><b>${b.subject}</b><br><small>${b.grade} • CBC Approved</small><br><div style="background:#0a7a42;color:#fff;padding:8px;border-radius:6px;margin-top:8px;font-weight:bold">TAP TO ORDER - 100/=</div></div>`).join('')}
-function orderBook(name){window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, I want Course Book: '+name+' - I paid 100/= to Paybill 400200 Acc 1120152'),' _blank')}
-function updateSubjects(){let c=document.getElementById('exClass').value;document.getElementById('exSubject').innerHTML=subjects[c].map(s=>`<option>${s}</option>`).join('');updateTopics();document.getElementById('exSubject').onchange=updateTopics}
-function updateTopics(){let s=document.getElementById('exSubject').value;let t=topics[s]||["Strand 1: Foundations","Strand 2: Application","Strand 3: Competency Tasks"];document.getElementById('exTopic').innerHTML=t.map(x=>`<option>${x}</option>`).join('')}
-function makeExam(){let c=document.getElementById('exClass').value,s=document.getElementById('exSubject').value,t=document.getElementById('exTopic').value;let h=`<h3>${c} - ${s} EXAM</h3><p><b>Strand:</b> ${t} | <b>Time:</b> 1hr 30mins | <b>Curriculum Design Aligned</b></p>`;for(let i=1;i<=10;i++){h+=`<p><b>${i}.</b> [${t}] Question ${i} for ${c} ${s}<br>A. ___ B. ___ C. ___ D. ___</p>`}h+=`<p><b>SECTION B:</b> 11. Explain... (5mks) 12. Practical... (5mks)</p><p style="text-align:center">--- END --- CBE HUB KENYA - Paybill 400200 Acc 1120152</p>`;document.getElementById('examOut').innerHTML=h}
-renderBooks();updateSubjects();
-</script></body></html>
+function show(id){document.querySelectorAll('#mainContent section').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
+function requestPrompt(){let p=document.getElementById('phoneInput').value;if(!p){alert('Enter your phone number first');return;}window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, send prompt to: '+p+' for 100/= Paybill 400200'),' _blank');alert('Request sent! We will initiate prompt from Co-op Till App.')}
+function unlockSite(){let c=document.getElementById('code').value.trim().toUpperCase();if(c==='CBE100'||c==='LOY100'||c==='CBE-TERM1'||c==='TEST123'||c==='FREE2026'){document.getElementById('lockScreen').style.display='none';document.getElementById('mainContent').style.display='block';show('home');alert('✅ UNLOCKED! Welcome to Main Page!');}else{alert('Wrong code. Pay 100/= to Paybill 400200 Acc 1120152 then WhatsApp 0712 378 189')}}
+function lockAgain(){document.getElementById('mainContent').style.display='none';document.getElementById('lockScreen').style.display='block';window.scrollTo(0,0)}
+function genLesson(){let c=document.getElementById('lpClass').value,s=document.getElementById('lp
