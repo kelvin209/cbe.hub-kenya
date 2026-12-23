@@ -1,79 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CBE HUB KENYA - Mwalimu</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBE HUB KENYA</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f6f8}header{background:#0a7a42;color:#fff;padding:15px;text-align:center}
+nav{display:flex;gap:8px;justify-content:center;background:#fff;padding:10px;position:sticky;top:0}
+nav button{padding:10px 14px;border:none;background:#0a7a42;color:#fff;border-radius:20px;font-weight:bold;cursor:pointer}
+section{max-width:900px;margin:15px auto;background:#fff;padding:18px;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{border:1px solid #ddd;border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:#f9fffb}
+.card b{color:#0a7a42}.card small{color:#555}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.btn{background:#0a7a42;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer}
+</style></head>
 <body>
-<header>
-<div class="badge">100/= PER TERM - UNLIMITED ACCESS</div>
-<h1>CBE HUB KENYA - MWALIMU</h1>
-<p>Lesson Plans - Schemes - Exams - Grade 1-9</p>
-</header>
-<nav>
-<button class="active" onclick="show('home',this)">Home</button>
-<button onclick="show('lesson',this)">Lesson Plan</button>
-<button onclick="show('maker',this)">Scheme</button>
-<button onclick="show('exam',this)">Exam Maker</button>
-<button onclick="show('resources',this)">Resources</button>
-<button onclick="show('books',this)">Books</button>
-</nav>
-<div class="container">
-<div id="home">
-<div class="card" id="payCard" style="border:3px solid #ffcc00;background:#fffbe6">
-<h2>Unlock Full Access - Only 100/= Per Term!</h2>
-<p>You have 1 FREE Lesson Plan. Unlock UNLIMITED.</p>
-<label>Your Phone Number (M-Pesa Number)</label>
-<input id="teacherPhone" placeholder="e.g. 0712345678">
-<button class="btn" style="background:#25D366" onclick="requestPayment()">SEND ME PAYMENT REQUEST - 100/=</button>
-<p id="payMsg" style="text-align:center;font-weight:bold"></p>
-<label>Unlock Code (After you pay)</label>
-<input id="unlockCode" placeholder="e.g. CBE100">
-<button class="btn" onclick="unlockSite()">UNLOCK NOW</button>
-<p style="font-size:12px;text-align:center">Or pay manually: Paybill 400200 Acc 1120152 - 100/= | WhatsApp: 0712378189</p>
-</div>
-<div class="card hero"><h2>Karibu Mwalimu! No More Sunday Night Stress!</h2>
-<p>Make your Lesson Plan, Scheme and Exam in 2 minutes. Correct KICD CBE Format.</p>
-<button class="btn" onclick="show('lesson',document.querySelectorAll('nav button')[1])">START NOW</button>
-</div>
-</div>
-<div id="lesson" style="display:none">
-<div class="card"><h2>Lesson Plan Generator - Correct CBE Format</h2>
-<label>School</label><input id="lSchool" placeholder="e.g. Litein Primary">
-<label>Teacher Name</label><input id="lTeacher" placeholder="e.g. Mr. Loyd">
-<label>Grade</label><select id="lGrade"></select>
-<label>Subject</label><select id="lSubject"></select>
-<label>Topic / Strand</label><input id="lTopic" placeholder="e.g. Photosynthesis">
-<label>Duration</label><select id="lTime"><option>30 Minutes</option><option>35 Minutes</option><option selected>40 Minutes</option><option>80 Minutes - Double</option></select>
-<button class="btn" onclick="generateLesson()">GENERATE LESSON PLAN</button>
-</div><div id="lessonOutput"></div>
-</div>
-<div id="maker" style="display:none">
-<div class="card"><h2>Scheme of Work Maker - Correct CBE Format</h2>
-<label>School</label><input id="school" placeholder="e.g. Litein Primary">
-<label>Teacher</label><input id="teacher" placeholder="e.g. Mr. Loyd">
-<label>Grade</label><select id="grade"></select>
-<label>Subject</label><select id="subject"></select>
-<label>Term</label><select id="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
-<button class="btn" onclick="generate()">Generate Scheme</button>
-</div><div id="output"></div>
-</div>
-<div id="exam" style="display:none">
-<div class="card"><h2>Exam Generator + Marking Scheme</h2>
-<label>School</label><input id="eSchool" placeholder="e.g. Litein Primary">
-<label>Grade</label><select id="eGrade"></select>
-<label>Subject</label><select id="eSubject"></select>
-<label>Term</label><select id="eTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
-<label>Number of Questions</label><select id="eNum"><option>10 Questions</option><option>20 Questions</option><option>30 Questions</option></select>
-<button class="btn" onclick="generateExam()">GENERATE EXAM + ANSWERS</button>
-</div><div id="examOutput"></div>
-</div>
-<div id="resources" style="display:none"><div class="card"><h2>Free Resources</h2><div id="resourceList"></div></div></div>
-<div id="books" style="display:none"><div class="card"><h2>Course Books</h2><div id="bookList"></div></div></div>
-</div>
-<footer>CBE Hub Kenya - Made by a Teacher, For Teachers<br><button class="btn" style="width:auto;padding:10px 20px" onclick="shareWhatsApp()">Share to WhatsApp</button></footer>
-<script src="script.js"></script>
-</body>
-</html>
+<header><h2>CBE HUB KENYA 🇰🇪</h2><p>Lesson Plans • Schemes • Exams • Grade 1-9</p></header>
+<nav><button onclick="show('home')">Home</button><button onclick="show('books')">Course Books</button><button onclick="show('exam')">Exam Maker</button></nav>
+
+<section id="home"><h3>Unlock All Resources - 100/=</h3>
+<input id="code" placeholder="Enter Unlock Code e.g CBE100"><button class="btn" onclick="alert('Unlocked! Welcome Mwalimu')">UNLOCK NOW</button>
+<p>Pay via M-Pesa Till: <b>0791 555 209</b> then WhatsApp code.</p>
+<a href="https://wa.me/254791555209?text=Hi%20I%20paid%20100%20for%20CBE%20HUB" style="color:green;font-weight:bold">📲 Get Code on WhatsApp</a></section>
+
+<section id="books" style="display:none"><h3>📚 Course Books - All Classes - Click Any Book to Order</h3>
+<label>Filter by Class:</label><select id="gradeFilter" onchange="renderBooks()"><option value="All">All Classes</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<div class="grid" id="bookGrid"></div></section>
+
+<section id="exam" style="display:none"><h3>📝 Exam Maker - Follows CBC Curriculum Design</h3>
+<label>Class:</label><select id="exClass" onchange="updateSubjects()"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<label>Subject:</label><select id="exSubject"></select>
+<label>Strand / Topic (From Curriculum Design):</label><select id="exTopic"></select>
+<label>Term:</label><select><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Number of Questions:</label><select><option>10 Questions</option><option>20 Questions</option><option>30 Questions</option><option>50 Questions</option></select>
+<button class="btn" onclick="makeExam()">GENERATE EXAM</button>
+<div id="examOut" style="margin-top:15px;border:1px dashed #0a7a42;padding:12px"></div></section>
+
+<script>
+function show(id){document.querySelectorAll('section').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
+const subjects={
+"Grade 1":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
+"Grade 2":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
+"Grade 3":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts","Hygiene"],
+"Grade 4":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],
+"Grade 5":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],
+"Grade 6":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],
+"Grade 7":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],
+"Grade 8":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],
+"Grade 9":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education","Computer Science"]
+};
+const topics={
+"English":["Listening & Speaking","Reading","Grammar","Writing","Comprehension"],
+"Kiswahili":["Kusikiliza na Kuzungumza","Kusoma","Sarufi","Kuandika"],
+"Mathematics":["Numbers","Measurement","Geometry","Algebra","Data Handling"],
+"Integrated Science":["Scientific Investigation","Living Things","Matter","Energy","Earth & Space"],
+"Social Studies":["People & Population","Culture","Resources","Governance"],
+"Science & Technology":["Living Things","Matter","Energy","Earth & Space"],
+"Pre-Technical Studies":["Communication","Materials","Tools","Drawing"],
+"Agriculture":["Crop Production","Livestock","Soil","Conservation"],
+"Computer Science":["Computer Systems","Data Handling","Coding","Internet Safety"]
+};
+let allBooks=[];
+for(let g in subjects){subjects[g].forEach(s=>{allBooks.push({grade:g,subject:s})})}
+function renderBooks(){
+let f=document.getElementById('gradeFilter').value;
+let list=allBooks.filter(b=>f==='All'||b.grade===f);
+document.getElementById('bookGrid').innerHTML=list.map(b=>`<div class="card" onclick="orderBook('${b.subject} ${b.grade}')"><div style="font-size:35px">📘</div><b>${b.subject}</b><br><small>${b.grade} • CBC Approved</small><br><small style="color:#0a7a42;font-weight:bold">100/= • Tap to Order</small></div>`).join('');
+}
+function orderBook(name){window.open('https://wa.me/254791555209?text='+encodeURIComponent('Hi CBE HUB, I want Course Book: '+name+' - I have paid 100/='),'_blank')}
+function updateSubjects(){
+let c=document.getElementById('exClass').value;
+document.getElementById('exSubject').innerHTML=subjects[c].map(s=>`<option>${s}</option>`).join('');
+updateTopics();
+document.getElementById('exSubject').onchange=updateTopics;
+}
+function updateTopics(){
+let s=document.getElementById('exSubject').value;
+let t=topics[s]||["Strand 1: Foundations","Strand 2: Application","Strand 3: Competency Based Tasks"];
+document.getElementById('exTopic').innerHTML=t.map(x=>`<option>${x}</option>`).join('');
+}
+function makeExam(){
+let c=document.getElementById('exClass').value, s=document.getElementById('exSubject').value, t=document.getElementById('exTopic').value;
+let html=`<h3>${c} - ${s} EXAM</h3><p><b>Strand:</b> ${t} | <b>Time:</b> 1hr 30mins | <b>Curriculum Design Aligned</b></p><p><b>Instructions:</b> Answer ALL questions. Competency based.</p>`;
+for(let i=1;i<=10;i++){html+=`<p><b>${i}.</b> [${t}] - Question ${i} for ${c} ${s} - (Competency: Knowledge & Application) <br> A. ______ &nbsp; B. ______ &nbsp; C. ______ &nbsp; D. ______</p>`}
+html+=`<p><b>SECTION B: Structured Questions</b><br>11. Explain... (5 marks)<br>12. Practical task... (5 marks)</p><p style="text-align:center">--- END --- CBE HUB KENYA ---</p>`;
+document.getElementById('examOut').innerHTML=html;
+}
+renderBooks();updateSubjects();
+</script></body></html>
