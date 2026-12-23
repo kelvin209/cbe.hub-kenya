@@ -1,31 +1,33 @@
-<!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CBE HUB KENYA</title>
-<style>
-body{font-family:Arial;margin:0;background:#f4f6f8}header{background:#0a7a42;color:#fff;padding:15px;text-align:center}
-nav{display:flex;gap:8px;justify-content:center;background:#fff;padding:10px;position:sticky;top:0}
-nav button{padding:10px 14px;border:none;background:#0a7a42;color:#fff;border-radius:20px;font-weight:bold;cursor:pointer}
-section{max-width:900px;margin:15px auto;background:#fff;padding:18px;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{border:1px solid #ddd;border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:#f9fffb}
-.card b{color:#0a7a42}.card small{color:#555}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
-.btn{background:#0a7a42;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer}
-.paybox{background:#fff8e1;border:2px solid #ffca28;padding:15px;border-radius:10px;text-align:center}
-</style></head>
-<body>
-<header><h2>CBE HUB KENYA 🇰🇪</h2><p>Lesson Plans • Schemes • Exams • Grade 1-9</p></header>
-<nav><button onclick="show('home')">Home</button><button onclick="show('books')">Course Books</button><button onclick="show('exam')">Exam Maker</button></nav>
+<section id="home">
+<h3>🔓 OPEN CBE HUB KENYA - 100/= Only</h3>
 
-<section id="home"><h3>Unlock All Resources - 100/=</h3>
-<div class="paybox">
-<b>HOW TO PAY - LIPA NA M-PESA</b><br><br>
-<b>Paybill:</b> 400200<br>
-<b>Account Number:</b> 1120152<br>
-<b>Amount:</b> 100/=<br>
-<b>Business Name:</b> CBE HUB KENYA<br><br>
-1. Pay 100/= to Paybill above<br>
-2. Screenshot the M-PESA message<br>
-3. WhatsApp screenshot to us
+<!-- STEP 1: REQUEST PAYMENT PROMPT -->
+<div style="background:#e8f5e9;border:2px solid #0a7a42;padding:15px;border-radius:10px">
+<b>STEP 1: REQUEST PAYMENT PROMPT FROM TILL</b><br><br>
+Enter your M-PESA phone number, we will send you a payment prompt from our Co-op Till App:<br><br>
+<input id="phoneInput" placeholder="e.g 0712 378 189" style="padding:12px;width:100%">
+<button class="btn" onclick="requestPrompt()">📲 SEND ME PAYMENT PROMPT - 100/=</button>
+<p><small>When you tap, it will WhatsApp us your number. We will initiate the prompt from Co-op Till App (Paybill 400200). You will get a pop-up on your phone to enter M-PESA PIN.</small></p>
+<p style="text-align:center">OR Pay Manually:<br><b>Paybill: 400200 | Account: 1120152 | Amount: 100/=</b></p>
 </div><br>
-<a href="https://wa.me/254712378189?text=Hi%20CBE%20HUB%2C%20I%20have%20paid%20100%20to%20Paybill%204
+
+<!-- STEP 2: ENTER CODE TO OPEN -->
+<div style="background:#fff8e1;border:2px solid #ffca28;padding:15px;border-radius:10px">
+<b>STEP 2: ENTER CODE TO OPEN / UNLOCK</b><br><br>
+After paying, we will WhatsApp you your code.<br><br>
+<input id="code" placeholder="Enter Code e.g CBE100">
+<button class="btn" onclick="alert('Unlocked! Welcome Mwalimu - Site is now OPEN')">🔓 OPEN WITH CODE</button>
+<p>Test Code to try now: <b>CBE100</b></p>
+</div><br>
+
+<a href="https://wa.me/254712378189?text=Hi%20CBE%20HUB%2C%20I%20paid%20100" style="display:block;background:#25D366;color:#fff;text-align:center;padding:14px;border-radius:8px;font-weight:bold;text-decoration:none">📲 WHATSAPP US - 0712 378 189</a>
+</section>
+
+<script>
+function requestPrompt(){
+let p=document.getElementById('phoneInput').value;
+if(!p){alert('Please enter your phone number first');return;}
+window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, please send me payment prompt to my number: '+p+' for 100/= - Paybill 400200'),' _blank');
+alert('Request sent! Check WhatsApp. We will initiate prompt from Co-op Till App now. Wait for M-PESA pop-up on your phone.');
+}
+</script>
