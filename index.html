@@ -11,78 +11,21 @@ section{max-width:900px;margin:15px auto;background:#fff;padding:18px;border-rad
 .card b{color:#0a7a42}.card small{color:#555}
 input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
 .btn{background:#0a7a42;color:#fff;border:none;padding:12px;border-radius:8px;font-weight:bold;width:100%;cursor:pointer}
+.paybox{background:#fff8e1;border:2px solid #ffca28;padding:15px;border-radius:10px;text-align:center}
 </style></head>
 <body>
 <header><h2>CBE HUB KENYA 🇰🇪</h2><p>Lesson Plans • Schemes • Exams • Grade 1-9</p></header>
 <nav><button onclick="show('home')">Home</button><button onclick="show('books')">Course Books</button><button onclick="show('exam')">Exam Maker</button></nav>
 
 <section id="home"><h3>Unlock All Resources - 100/=</h3>
-<input id="code" placeholder="Enter Unlock Code e.g CBE100"><button class="btn" onclick="alert('Unlocked! Welcome Mwalimu')">UNLOCK NOW</button>
-<p>Pay via M-Pesa Till: <b>0791 555 209</b> then WhatsApp code.</p>
-<a href="https://wa.me/254791555209?text=Hi%20I%20paid%20100%20for%20CBE%20HUB" style="color:green;font-weight:bold">📲 Get Code on WhatsApp</a></section>
-
-<section id="books" style="display:none"><h3>📚 Course Books - All Classes - Click Any Book to Order</h3>
-<label>Filter by Class:</label><select id="gradeFilter" onchange="renderBooks()"><option value="All">All Classes</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<div class="grid" id="bookGrid"></div></section>
-
-<section id="exam" style="display:none"><h3>📝 Exam Maker - Follows CBC Curriculum Design</h3>
-<label>Class:</label><select id="exClass" onchange="updateSubjects()"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<label>Subject:</label><select id="exSubject"></select>
-<label>Strand / Topic (From Curriculum Design):</label><select id="exTopic"></select>
-<label>Term:</label><select><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
-<label>Number of Questions:</label><select><option>10 Questions</option><option>20 Questions</option><option>30 Questions</option><option>50 Questions</option></select>
-<button class="btn" onclick="makeExam()">GENERATE EXAM</button>
-<div id="examOut" style="margin-top:15px;border:1px dashed #0a7a42;padding:12px"></div></section>
-
-<script>
-function show(id){document.querySelectorAll('section').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';window.scrollTo(0,0)}
-const subjects={
-"Grade 1":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
-"Grade 2":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
-"Grade 3":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts","Hygiene"],
-"Grade 4":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],
-"Grade 5":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],
-"Grade 6":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],
-"Grade 7":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],
-"Grade 8":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],
-"Grade 9":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education","Computer Science"]
-};
-const topics={
-"English":["Listening & Speaking","Reading","Grammar","Writing","Comprehension"],
-"Kiswahili":["Kusikiliza na Kuzungumza","Kusoma","Sarufi","Kuandika"],
-"Mathematics":["Numbers","Measurement","Geometry","Algebra","Data Handling"],
-"Integrated Science":["Scientific Investigation","Living Things","Matter","Energy","Earth & Space"],
-"Social Studies":["People & Population","Culture","Resources","Governance"],
-"Science & Technology":["Living Things","Matter","Energy","Earth & Space"],
-"Pre-Technical Studies":["Communication","Materials","Tools","Drawing"],
-"Agriculture":["Crop Production","Livestock","Soil","Conservation"],
-"Computer Science":["Computer Systems","Data Handling","Coding","Internet Safety"]
-};
-let allBooks=[];
-for(let g in subjects){subjects[g].forEach(s=>{allBooks.push({grade:g,subject:s})})}
-function renderBooks(){
-let f=document.getElementById('gradeFilter').value;
-let list=allBooks.filter(b=>f==='All'||b.grade===f);
-document.getElementById('bookGrid').innerHTML=list.map(b=>`<div class="card" onclick="orderBook('${b.subject} ${b.grade}')"><div style="font-size:35px">📘</div><b>${b.subject}</b><br><small>${b.grade} • CBC Approved</small><br><small style="color:#0a7a42;font-weight:bold">100/= • Tap to Order</small></div>`).join('');
-}
-function orderBook(name){window.open('https://wa.me/254791555209?text='+encodeURIComponent('Hi CBE HUB, I want Course Book: '+name+' - I have paid 100/='),'_blank')}
-function updateSubjects(){
-let c=document.getElementById('exClass').value;
-document.getElementById('exSubject').innerHTML=subjects[c].map(s=>`<option>${s}</option>`).join('');
-updateTopics();
-document.getElementById('exSubject').onchange=updateTopics;
-}
-function updateTopics(){
-let s=document.getElementById('exSubject').value;
-let t=topics[s]||["Strand 1: Foundations","Strand 2: Application","Strand 3: Competency Based Tasks"];
-document.getElementById('exTopic').innerHTML=t.map(x=>`<option>${x}</option>`).join('');
-}
-function makeExam(){
-let c=document.getElementById('exClass').value, s=document.getElementById('exSubject').value, t=document.getElementById('exTopic').value;
-let html=`<h3>${c} - ${s} EXAM</h3><p><b>Strand:</b> ${t} | <b>Time:</b> 1hr 30mins | <b>Curriculum Design Aligned</b></p><p><b>Instructions:</b> Answer ALL questions. Competency based.</p>`;
-for(let i=1;i<=10;i++){html+=`<p><b>${i}.</b> [${t}] - Question ${i} for ${c} ${s} - (Competency: Knowledge & Application) <br> A. ______ &nbsp; B. ______ &nbsp; C. ______ &nbsp; D. ______</p>`}
-html+=`<p><b>SECTION B: Structured Questions</b><br>11. Explain... (5 marks)<br>12. Practical task... (5 marks)</p><p style="text-align:center">--- END --- CBE HUB KENYA ---</p>`;
-document.getElementById('examOut').innerHTML=html;
-}
-renderBooks();updateSubjects();
-</script></body></html>
+<div class="paybox">
+<b>HOW TO PAY - LIPA NA M-PESA</b><br><br>
+<b>Paybill:</b> 400200<br>
+<b>Account Number:</b> 1120152<br>
+<b>Amount:</b> 100/=<br>
+<b>Business Name:</b> CBE HUB KENYA<br><br>
+1. Pay 100/= to Paybill above<br>
+2. Screenshot the M-PESA message<br>
+3. WhatsApp screenshot to us
+</div><br>
+<a href="https://wa.me/254712378189?text=Hi%20CBE%20HUB%2C%20I%20have%20paid%20100%20to%20Paybill%204
