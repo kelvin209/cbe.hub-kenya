@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scheme Test</title><style>body{font-family:Arial;padding:20px;background:#f4f6f8}button{width:100%;padding:16px;background:#0a7a42;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold}select,input{width:100%;padding:13px;margin:8px 0;border:2px solid #ccc;border-radius:8px;font-size:16px}.box{background:#fff;padding:15px;border-radius:12px}</style></head><body>
+<div class="box"><h2>📅 SCHEME TEST</h2>
+<label>Grade:</label><select id="g"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<label>Subject:</label><select id="s"><option>English</option><option>Kiswahili</option><option>Mathematics</option><option>Integrated Science</option><option>Social Studies</option><option>CRE</option></select>
+<label>Term:</label><select id="t"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<button onclick="go()">GENERATE SCHEME - TAP HERE</button>
+<div id="out"></div></div>
+<script>
+function go(){
+var g=document.getElementById('g').value;
+var s=document.getElementById('s').value;
+var t=document.getElementById('t').value;
+var h='<h3>'+g+' - '+s+' - '+t+'</h3>';
+for(var w=1;w<=13;w++){h+='<p><b>Week '+w+':</b> '+s+' - Strand '+((w-1)%4+1)+' - Lesson '+w+'</p>'}
+document.getElementById('out').innerHTML=h;
+alert('WORKING! Scheme generated for '+g+' '+s);
+}
+</script></body></html>
