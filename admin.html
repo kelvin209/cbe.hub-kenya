@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBE ADMIN - Codes</title>
+<style>body{font-family:Arial;padding:20px;background:#f4f6f8;text-align:center}h1{color:#0a7a42}button{width:100%;padding:18px;background:#0a7a42;color:#fff;border:none;border-radius:10px;font-size:20px;font-weight:bold;margin:10px 0}button.copy{background:#25D366}button.reset{background:#c62828}input{width:100%;padding:15px;font-size:22px;text-align:center;border:3px solid #0a7a42;border-radius:10px;box-sizing:border-box}table{width:100%;background:#fff;border-collapse:collapse;margin-top:15px}td,th{border:1px solid #ddd;padding:8px;font-size:14px}</style>
+</head>
+<body>
+<h1>🔐 CBE ADMIN</h1>
+<p>Only you open this page. Don't share this link.</p>
+<h2>Next Code To Give:</h2>
+<input id="nextCode" readonly>
+<button onclick="generateNext()">🎁 GENERATE NEXT CODE</button>
+<button class="copy" onclick="copyCode()">📋 COPY CODE & SEND ON WHATSAPP</button>
+<p>Last Given: <b id="count">0 / 50000</b></p>
+
+<h3>History - Codes You Already Gave</h3>
+<table><tr><th>#</th><th>Code</th><th>Name / Phone</th></tr><tbody id="list"></tbody></table>
+<input id="personName" placeholder="Type name / phone of person who paid, then tap Generate">
+<br><br>
+<button class="reset" onclick="if(confirm('Reset all? Start from 0 again?')){localStorage.removeItem('cbe_admin_count');localStorage.removeItem('cbe_admin_list');location.reload()}">RESET (Start Again)</button>
+
+<script>
+var letters="ABCDEFGHJKLMNPQRSTUVWXYZ";
+function build(num){var a=letters[(num*7+11)%24];var b=(num*3+7)%10;return "CBE-"+String(num).padStart(5,'0')+"-"+a+b;}
+function getCount(){return parseInt(localStorage.getItem('cbe_admin_count')||'0');}
+function show(){
+ var c=getCount();
+ var next=build(c+1);
+ document.getElementById('nextCode').value=next;
+ document.getElementById('count').innerText=c+" / 50000";
+ var list=JSON.parse(localStorage.getItem('cbe_admin_list')||'[]');
+ var h='';
+ for(var i=list.length-1;i>=0;i--){h+='<tr><td>'+(i+1)+'</td><td><b>'+list[i].code+'</b></td><td>'+list[i].name+'</td></tr>';}
+ document.getElementById('list').innerHTML=h;
+}
+function generateNext(){
+ var name=document.getElementById('personName').value||'No name';
+ var c=getCount()+1;
+ var code=build(c);
+ var list=JSON.parse(localStorage.getItem('cbe_admin_list')||'[]');
+ list.push({code:code,name:name});
+ localStorage.setItem('cbe_admin_list',JSON.stringify(list));
+ localStorage.setItem('cbe_admin_count',c);
+ document.getElementById('personName').value='';
+ show();
+ alert('Give this code: '+code+'\nFor: '+name);
+}
+function copyCode(){
+ var code=document.getElementById('nextCode').value;
+ navigator.clipboard.writeText("Hi, your CBE HUB unique code is: "+code+" . Enter it on https://kelvin209.github.io/cbe.hub-kenya/ to open. Do not share.");
+ alert('Copied! Now paste in WhatsApp: '+code);
+}
+show();
+</script>
+</body></html>
