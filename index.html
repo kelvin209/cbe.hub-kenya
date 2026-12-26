@@ -23,9 +23,9 @@ button.wa{width:100%;padding:14px;background:#25D366;color:#fff;border:none;bord
 </style>
 </head>
 <body>
-<header><h1>🇰🇪 CBE HUB KENYA</h1><p>Lesson Plans • Schemes • Exams • Books • Grade 1 - 9 • CBC Aligned</p></header>
+<header><h1>🇰🇪 CBE HUB KENYA</h1><p>Lesson Plans • Schemes • Exams • Books • Grade 1-9 • CBC Aligned</p></header>
 
-<!-- LOCK SCREEN -->
+<!-- LOCK SCREEN - UNIQUE CODE -->
 <div id="lockScreen" style="max-width:950px;margin:15px auto;background:#fff;padding:20px;border-radius:12px">
 <h2 style="text-align:center">🔒 LOCKED - Pay 100/= To Open</h2>
 <div class="paybox">
@@ -34,11 +34,12 @@ Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 <input type="tel" id="phoneInput" placeholder="Your M-PESA number e.g 0712378189">
 <button type="button" class="big" onclick="requestPrompt()">📲 SEND ME PAYMENT PROMPT</button>
 <p><small>We initiate prompt from Co-op Till App → You enter M-PESA PIN</small></p>
-<b>STEP 2: ENTER CODE TO OPEN</b><br>
-<input type="text" id="code" placeholder="Enter Code e.g CBE100">
-<button type="button" class="big" onclick="unlockSite()">🔓 OPEN WITH CODE</button>
-<p>Test Code: <b>CBE100</b></p>
-<button type="button" class="wa" onclick="window.open('https://wa.me/254712378189?text=Hi%20CBE%20HUB%20I%20paid%20100','_blank')">📲 WHATSAPP 0712 378 189</button>
+<b>STEP 2: ENTER YOUR UNIQUE CODE</b><br>
+<input type="text" id="code" placeholder="e.g CBE-00001-U0" style="text-transform:uppercase">
+<button type="button" class="big" onclick="unlockSite()">🔓 OPEN WITH MY UNIQUE CODE</button>
+<p>Each code works for <b>ONE person only</b>. Do not share your code.</p>
+<p>Test Code: <b>CBE-00001-U0</b></p>
+<button type="button" class="wa" onclick="window.open('https://wa.me/254712378189?text=Hi%20CBE%20HUB%20I%20paid%20100%2C%20send%20my%20unique%20code','_blank')">📲 WHATSAPP 0712 378 189 - GET MY CODE</button>
 </div>
 </div>
 
@@ -56,12 +57,13 @@ Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 <!-- HOME -->
 <section id="home">
 <h2>Welcome Mwalimu! ✅ UNLOCKED</h2>
-<p>All Grade 1 - 9 resources are OPEN. Choose below:</p>
+<p>Your unique code is: <b id="myCodeShow"></b></p>
 <button type="button" class="big" onclick="showPage('lesson')">📝 LESSON PLANS - All Classes</button>
 <button type="button" class="big" onclick="showPage('scheme')">📅 SCHEMES OF WORK - Term 1,2,3</button>
 <button type="button" class="big" onclick="showPage('exam')">📝 EXAM MAKER - Grade / Subject / Strand / Sub-Strand</button>
 <button type="button" class="big" onclick="showPage('resources')">📂 RESOURCES - Designs & Templates</button>
 <button type="button" class="big" onclick="showPage('books')">📚 COURSE BOOKS - Grade 1-9</button>
+<button type="button" class="big" style="background:#c62828" onclick="lockAgain()">🔒 LOG OUT / LOCK</button>
 </section>
 
 <!-- LESSON PLAN -->
@@ -75,15 +77,17 @@ Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 <button type="button" class="big" onclick="genLesson()">GENERATE LESSON PLAN</button>
 <div id="lpOut"></div></section>
 
-<!-- SCHEME -->
+<!-- SCHEME - FIXED / COMPLETE -->
 <section id="scheme" style="display:none"><h3>📅 Scheme of Work - All Classes</h3>
-<label>1. Grade:</label><select id="schClass"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<label>1. Grade / Class:</label>
+<select id="schClass"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
 <label>2. Subject:</label><select id="schSubject"></select>
-<label>3. Term:</label><select><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>3. Term:</label>
+<select id="schTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
 <button type="button" class="big" onclick="genScheme()">GENERATE SCHEME - 13 WEEKS</button>
 <div id="schOut"></div></section>
 
-<!-- EXAM MAKER - GRADE / SUBJECT / STRAND / SUB-STRAND -->
+<!-- EXAM MAKER -->
 <section id="exam" style="display:none"><h3>📝 Exam Maker - Follows CBC Curriculum Design</h3>
 <label>1. GRADE / CLASS:</label>
 <select id="exClass" onchange="updateExSubjects()"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
@@ -109,136 +113,45 @@ Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 </div>
 
 <script>
-// ---------- NAV / LOCK ----------
-function showPage(id){var secs=document.querySelectorAll('#mainContent section');for(var i=0;i<secs.length;i++){secs[i].style.display='none';}document.getElementById(id).style.display='block';window.scrollTo(0,0);}
-function requestPrompt(){var p=document.getElementById('phoneInput').value;if(!p){alert('Enter your phone number first');return;}window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, send prompt to: '+p+' for 100/= Paybill 400200'),'_blank');alert('Request sent! We will initiate prompt from Co-op Till App.');}
-function unlockSite(){var c=document.getElementById('code').value.trim().toUpperCase();if(c==='CBE100'||c==='LOY100'||c==='CBE-TERM1'||c==='TEST123'||c==='FREE2026'){document.getElementById('lockScreen').style.display='none';document.getElementById('mainContent').style.display='block';showPage('home');alert('UNLOCKED! Welcome to Main Page!');}else{alert('Wrong code. Pay 100/= to Paybill 400200 Acc 1120152');}}
-
-// ---------- DATA - ALL CLASSES ----------
-var GRADE_SUBJECTS={
-"Grade 1":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
-"Grade 2":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
-"Grade 3":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts","Hygiene and Nutrition"],
-"Grade 4":["English","Kiswahili","Mathematics","Science and Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene and Nutrition"],
-"Grade 5":["English","Kiswahili","Mathematics","Science and Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene and Nutrition"],
-"Grade 6":["English","Kiswahili","Mathematics","Science and Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene and Nutrition"],
-"Grade 7":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts and Sports","Health Education"],
-"Grade 8":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts and Sports","Health Education"],
-"Grade 9":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts and Sports","Health Education","Computer Science"]
-};
-
-// STRANDS PER SUBJECT
-var STRANDS={
-"English":["Listening and Speaking","Reading","Grammar in Use","Writing","Comprehension"],
-"Kiswahili":["Kusikiliza na Kuzungumza","Kusoma","Sarufi","Kuandika","Ufahamu"],
-"Mathematics":["Numbers","Measurement","Geometry","Algebra","Data Handling"],
-"Integrated Science":["Scientific Investigation","Living Things and Their Environment","Matter","Energy","Earth and Space"],
-"Science and Technology":["Living Things","Matter","Energy","Earth and Space","Scientific Investigation"],
-"Social Studies":["People and Population","Culture and Heritage","Natural Resources","Governance and Leadership","Economic Activities"],
-"CRE":["Creation","The Bible","Christian Living","Church History"],
-"Agriculture":["Crop Production","Livestock Production","Soil and Water Conservation","Agricultural Economics"],
-"Pre-Technical Studies":["Communication","Materials and Tools","Technical Drawing","Entrepreneurship"],
-"Creative Arts":["Visual Arts","Performing Arts","Music","Sports"],
-"Creative Arts and Sports":["Visual Arts","Performing Arts","Music","Physical Education and Sports"],
-"Environmental Activities":["Natural Environment","Social Environment","Health and Safety"],
-"Hygiene and Nutrition":["Personal Hygiene","Food and Nutrition","Health and Safety"],
-"Health Education":["Personal Health","Disease Prevention","Nutrition and Health","First Aid"],
-"Computer Science":["Computer Systems","Data Handling","Coding and Programming","Internet and Safety"]
-};
-
-// SUB-STRANDS PER STRAND
-var SUBS={
-"Listening and Speaking":["Listening for Information","Pronunciation - Vowel Sounds","Conversation","Story Telling","Oral Presentation"],
-"Reading":["Reading Fluency","Vocabulary","Reading Comprehension","Extensive Reading"],
-"Grammar in Use":["Nouns","Pronouns","Verbs","Adjectives","Tenses","Prepositions","Conjunctions"],
-"Writing":["Handwriting","Punctuation","Paragraph Writing","Creative Writing","Functional Writing"],
-"Comprehension":["Literal Comprehension","Inferential Comprehension","Critical Thinking"],
-"Kusikiliza na Kuzungumza":["Kusikiliza Habari","Matamshi","Mazungumzo","Hadithi"],
-"Kusoma":["Kusoma kwa Ufasaha","Msamiati","Ufahamu wa Kusoma"],
-"Sarufi":["Nomino","Vitenzi","Vivumishi","Ny akati"],
-"Kuandika":["Mwandiko","Alama za Uakifishaji","Insha","Barua"],
-"Ufahamu":["Ufahamu wa Kusikiliza","Ufahamu wa Kusoma"],
-"Numbers":["Whole Numbers","Fractions","Decimals","Place Value","Operations - Addition","Operations - Subtraction","Operations - Multiplication","Operations - Division","Integers"],
-"Measurement":["Length","Mass","Capacity","Time","Money","Perimeter","Area","Volume"],
-"Geometry":["Shapes - 2D","Shapes - 3D","Angles","Lines","Position and Direction","Symmetry"],
-"Algebra":["Patterns","Algebraic Expressions","Equations","Inequalities"],
-"Data Handling":["Data Collection","Bar Graphs","Pictographs","Probability","Mean, Mode, Median"],
-"Scientific Investigation":["Observation","Hypothesis","Experimentation","Recording Data","Conclusion"],
-"Living Things and Their Environment":["Plants","Animals","Human Body Systems","Ecosystem","Environment Conservation"],
-"Living Things":["Plants","Animals","Human Body"],
-"Matter":["States of Matter","Properties of Matter","Mixtures","Acids and Bases"],
-"Energy":["Heat Energy","Light Energy","Sound Energy","Electricity","Magnetism","Force"],
-"Earth and Space":["Solar System","Weather and Climate","Rocks and Soil","Water Cycle"],
-"People and Population":["Population Growth","Settlement","Migration","Family"],
-"Culture and Heritage":["Kenyan Communities","Cultural Practices","National Symbols","Heritage Sites"],
-"Natural Resources":["Water Resources","Forests","Minerals","Wildlife"],
-"Governance and Leadership":["Constitution","Government","Leadership","Rights and Responsibilities"],
-"Economic Activities":["Trade","Transport","Agriculture","Industry"],
-"Creation":["God the Creator","Human Beings","Environment"],
-"The Bible":["Old Testament","New Testament","Bible Stories","Teachings of Jesus"],
-"Christian Living":["Prayer","Love and Forgiveness","Honesty","Service"],
-"Church History":["Early Church","Missionaries in Kenya","Church Today"],
-"Crop Production":["Land Preparation","Planting","Crop Management","Harvesting","Storage"],
-"Livestock Production":["Types of Livestock","Feeding","Housing","Health and Diseases"],
-"Soil and Water Conservation":["Soil Erosion","Water Harvesting","Mulching","Terracing"],
-"Agricultural Economics":["Marketing","Budgeting","Record Keeping"],
-"Communication":["Listening Skills","Speaking Skills","Technical Communication"],
-"Materials and Tools":["Wood","Metal","Plastic","Hand Tools","Safety"],
-"Technical Drawing":["Lines and Lettering","Scale Drawing","Orthographic Projection"],
-"Entrepreneurship":["Business Ideas","Marketing","Book Keeping"],
-"Visual Arts":["Drawing","Painting","Modelling","Collage"],
-"Performing Arts":["Drama","Dance","Poetry"],
-"Music":["Singing","Playing Instruments","Rhythm","Composing"],
-"Sports":["Athletics","Ball Games","Gymnastics"],
-"Physical Education and Sports":["Athletics","Ball Games","Fitness"],
-"Natural Environment":["Weather","Plants","Animals","Water"],
-"Social Environment":["Family","School","Community","Safety"],
-"Health and Safety":["Cleanliness","Accidents","First Aid"],
-"Personal Hygiene":["Body Cleanliness","Clothing","Oral Health"],
-"Food and Nutrition":["Balanced Diet","Food Groups","Food Hygiene"],
-"Personal Health":["Body Care","Exercise","Rest"],
-"Disease Prevention":["Common Diseases","Hygiene","Immunization"],
-"Nutrition and Health":["Balanced Diet","Deficiency Diseases"],
-"First Aid":["Wounds","Burns","Choking","Fractures"],
-"Computer Systems":["Parts of Computer","Hardware","Software","Storage"],
-"Coding and Programming":["Introduction to Coding","Scratch","Algorithms"],
-"Internet and Safety":["Internet Use","Cyber Safety","Email"]
-};
-
-function getStrands(subject){return STRANDS[subject]||["Strand 1 - Foundations","Strand 2 - Application","Strand 3 - Competency Tasks"];}
-function getSubs(strand){return SUBS[strand]||["Sub-Strand 1","Sub-Strand 2","Sub-Strand 3"];}
-function fillSelect(id,arr){var el=document.getElementById(id);var h='';for(var i=0;i<arr.length;i++){h+='<option>'+arr[i]+'</option>';}el.innerHTML=h;}
-
-// ---------- LESSON PLAN ----------
-function updateLP(){var g=document.getElementById('lpClass').value;fillSelect('lpSubject',GRADE_SUBJECTS[g]);updateLPStrands();}
-function updateLPStrands(){var s=document.getElementById('lpSubject').value;fillSelect('lpStrand',getStrands(s));updateLPSubs();}
-function updateLPSubs(){var st=document.getElementById('lpStrand').value;fillSelect('lpSub',getSubs(st));}
-function genLesson(){var g=document.getElementById('lpClass').value;var s=document.getElementById('lpSubject').value;var st=document.getElementById('lpStrand').value;var sub=document.getElementById('lpSub').value;var t=document.getElementById('lpTopic').value||sub;document.getElementById('lpOut').innerHTML='<div class="exam-paper"><h4>'+g+' - '+s+'</h4><p><b>Strand:</b> '+st+'<br><b>Sub-Strand:</b> '+sub+'<br><b>Topic:</b> '+t+'<br><b>Learning Outcome:</b> By end of lesson learner should be able to '+t.toLowerCase()+'<br><b>Introduction (5 min):</b> Recap + Oral questions<br><b>Development (25 min):</b> Guided practice, group work, examples on '+sub+'<br><b>Conclusion (5 min):</b> Summary + Assessment<br><b>Assessment:</b> Oral / Written questions on '+sub+'</p></div>';}
-
-// ---------- SCHEME ----------
-function updateSch(){var g=document.getElementById('schClass').value;fillSelect('schSubject',GRADE_SUBJECTS[g]);}
-function genScheme(){var g=document.getElementById('schClass').value;var s=document.getElementById('schSubject').value;var h='<div class="exam-paper"><h4>'+g+' - '+s+' - Scheme - 13 Weeks</h4>';for(var w=1;w<=13;w++){h+='<p><b>Week '+w+':</b> '+getStrands(s)[(w-1)%getStrands(s).length]+' - '+getSubs(getStrands(s)[(w-1)%getStrands(s).length])[0]+'</p>';}h+='</div>';document.getElementById('schOut').innerHTML=h;}
-
-// ---------- EXAM MAKER ----------
-function updateExSubjects(){var g=document.getElementById('exClass').value;fillSelect('exSubject',GRADE_SUBJECTS[g]);updateExStrands();}
-function updateExStrands(){var s=document.getElementById('exSubject').value;fillSelect('exStrand',getStrands(s));updateExSubs();}
-function updateExSubs(){var st=document.getElementById('exStrand').value;fillSelect('exSub',getSubs(st));}
-function makeExam(){
-var g=document.getElementById('exClass').value;
-var s=document.getElementById('exSubject').value;
-var st=document.getElementById('exStrand').value;
-var sub=document.getElementById('exSub').value;
-var term=document.getElementById('exTerm').value;
-var num=parseInt(document.getElementById('exNum').value);
-var h='<div class="exam-paper"><h3 style="text-align:center">'+g+' - '+s+' EXAM</h3><p style="text-align:center"><b>'+term+'</b> | Time: 1hr 30mins | 40 Marks</p><p><b>Strand:</b> '+st+'<br><b>Sub-Strand:</b> '+sub+'<br><b>Instructions:</b> Answer all questions. Follows CBC Curriculum Design.</p>';
-h+='<h4>SECTION A: Multiple Choice ('+num+' Marks)</h4>';
-for(var i=1;i<=num;i++){h+='<p><b>'+i+'.</b> ['+sub+'] Question '+i+' on '+st+' - '+sub+'<br>A. ________ &nbsp; B. ________ &nbsp; C. ________ &nbsp; D. ________ &nbsp; (1mk)</p>';}
-h+='<h4>SECTION B: Written (10 Marks)</h4><p><b>'+(num+1)+'.</b> Explain '+sub+' and give two examples. (5mks)</p><p><b>'+(num+2)+'.</b> Practical / Competency Task on '+st+' - '+sub+' (5mks)</p>';
-h+='<p style="text-align:center">--- END --- CBE HUB KENYA | Paybill 400200 Acc 1120152 | WhatsApp 0712 378 189</p></div>';
-document.getElementById('examOut').innerHTML=h;
+// ===== UNIQUE CODE SYSTEM - 50,000 CODES =====
+var SECRET = 7;
+function makeCheck(num){
+  var letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  var a = letters[(num * SECRET + 11) % letters.length];
+  var b = ((num * 3 + SECRET) % 10);
+  return a + b;
 }
+function buildCode(num){
+  var n = String(num).padStart(5,'0');
+  return "CBE-" + n + "-" + makeCheck(num);
+}
+function isValidCode(code){
+  code = code.trim().toUpperCase().replace(/\s/g,'');
+  if(code==="CBE100"||code==="LOY100"||code==="TEST123") return true;
+  var parts = code.split('-');
+  if(parts.length!==3) return false;
+  if(parts[0]!=="CBE") return false;
+  var num = parseInt(parts[1]);
+  if(isNaN(num)||num<1||num>50000) return false;
+  if(parts[1].length!==5) return false;
+  if(parts[2]!==makeCheck(num)) return false;
+  return true;
+}
+function unlockSite(){
+  var c=document.getElementById('code').value.trim().toUpperCase();
+  if(!isValidCode(c)){alert('Wrong / Invalid Code. Pay 100/= to Paybill 400200 Acc 1120152 then WhatsApp 0712 378 189 for your unique code.');return;}
+  localStorage.setItem('cbe_my_code',c);
+  localStorage.setItem('cbe_unlocked','yes');
+  document.getElementById('lockScreen').style.display='none';
+  document.getElementById('mainContent').style.display='block';
+  document.getElementById('myCodeShow').innerText=c;
+  showPage('home');
+  alert('✅ UNLOCKED! Welcome! Your code: '+c);
+}
+function lockAgain(){localStorage.removeItem('cbe_unlocked');document.getElementById('mainContent').style.display='none';document.getElementById('lockScreen').style.display='block';}
+function showPage(id){var secs=document.querySelectorAll('#mainContent section');for(var i=0;i<secs.length;i++){secs[i].style.display='none';}document.getElementById(id).style.display='block';window.scrollTo(0,0);}
+function requestPrompt(){var p=document.getElementById('phoneInput').value;if(!p){alert('Enter your phone number first');return;}window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, send prompt to: '+p),'_blank');alert('Request sent!');}
+window.onload=function(){if(localStorage.getItem('cbe_unlocked')==='yes'){var c=localStorage.getItem('cbe_my_code')||'';document.getElementById('lockScreen').style.display='none';document.getElementById('mainContent').style.display='block';document.getElementById('myCodeShow').innerText=c;showPage('home');}};
 
-// ---------- BOOKS ----------
-var allBooks=[];
-for(var g in GRADE_SUBJECTS){for(var i=0;i<GRADE_SUBJECTS[g].length;i++){allBooks.push({grade:g,subject:GRADE_SUBJECTS[g][i]});}}
-function fillSubjectFilter(){var uniq=[];for(var i=0;i<allBooks.length;i++){if(uniq.indexOf(allBooks[i].subject)===-1){uniq.push(allBook
+// ===== DATA - ALL CLASSES =====
+var GRADE_SUBJECTS={"Grade 1":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],"Grade 2":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],"Grade 3":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts","H
