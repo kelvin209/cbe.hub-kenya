@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CBE HUB KENYA</title>
+<title>CBE HUB KENYA - Grade 1-9</title>
 <style>
 body{font-family:Arial;margin:0;background:#f4f6f8}
 header{background:#0a7a42;color:#fff;padding:18px;text-align:center}
-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;padding:10px}
-nav button{padding:12px 14px;border:none;background:#0a7a42;color:#fff;border-radius:20px;font-weight:bold;font-size:15px}
-section{max-width:950px;margin:15px auto;background:#fff;padding:20px;border-radius:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+header h1{margin:0;font-size:24px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:#fff;padding:10px;position:sticky;top:0;box-shadow:0 2px 5px #ddd}
+nav button{padding:11px 14px;border:none;background:#0a7a42;color:#fff;border-radius:20px;font-weight:bold;font-size:14px}
+section{max-width:950px;margin:15px auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
 .card{border:2px solid #0a7a42;border-radius:10px;padding:12px;text-align:center;background:#f9fffb}
-input,select{width:100%;padding:14px;margin:6px 0;border:2px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-button.big{width:100%;padding:16px;background:#0a7a42;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:18px;margin-top:10px}
-button.wa{width:100%;padding:15px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:17px;margin-top:10px}
+input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
+label{font-weight:bold;font-size:14px}
+button.big{width:100%;padding:15px;background:#0a7a42;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:17px;margin-top:10px;cursor:pointer}
+button.wa{width:100%;padding:14px;background:#25D366;color:#fff;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
 .paybox{background:#fff8e1;border:2px solid #ffca28;padding:15px;border-radius:10px;text-align:center}
 #mainContent{display:none}
+.exam-paper{border:1px dashed #0a7a42;padding:14px;margin-top:12px;background:#fffdf5}
 </style>
 </head>
 <body>
-<header><h1>🇰🇪 CBE HUB KENYA</h1><p>Lesson Plans • Schemes • Exams • Grade 1-9</p></header>
+<header><h1>🇰🇪 CBE HUB KENYA</h1><p>Lesson Plans • Schemes • Exams • Books • Grade 1 - 9 • CBC Aligned</p></header>
 
+<!-- LOCK SCREEN -->
 <div id="lockScreen" style="max-width:950px;margin:15px auto;background:#fff;padding:20px;border-radius:12px">
 <h2 style="text-align:center">🔒 LOCKED - Pay 100/= To Open</h2>
 <div class="paybox">
@@ -29,7 +33,7 @@ button.wa{width:100%;padding:15px;background:#25D366;color:#fff;border:none;bord
 Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 <input type="tel" id="phoneInput" placeholder="Your M-PESA number e.g 0712378189">
 <button type="button" class="big" onclick="requestPrompt()">📲 SEND ME PAYMENT PROMPT</button>
-<p><small>We initiate prompt from Co-op Till App</small></p>
+<p><small>We initiate prompt from Co-op Till App → You enter M-PESA PIN</small></p>
 <b>STEP 2: ENTER CODE TO OPEN</b><br>
 <input type="text" id="code" placeholder="Enter Code e.g CBE100">
 <button type="button" class="big" onclick="unlockSite()">🔓 OPEN WITH CODE</button>
@@ -38,6 +42,7 @@ Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 </div>
 </div>
 
+<!-- MAIN CONTENT -->
 <div id="mainContent">
 <nav>
 <button type="button" onclick="showPage('home')">Home</button>
@@ -48,112 +53,192 @@ Paybill: <b>400200</b> | Account: <b>1120152</b> | Amount: <b>100/=</b><br><br>
 <button type="button" onclick="showPage('books')">Books</button>
 </nav>
 
+<!-- HOME -->
 <section id="home">
 <h2>Welcome Mwalimu! ✅ UNLOCKED</h2>
-<p>Tap any box below:</p>
-<button type="button" class="big" onclick="showPage('lesson')">📝 LESSON PLANS</button>
-<button type="button" class="big" onclick="showPage('scheme')">📅 SCHEMES</button>
-<button type="button" class="big" onclick="showPage('exam')">📝 EXAM MAKER</button>
-<button type="button" class="big" onclick="showPage('resources')">📂 RESOURCES</button>
-<button type="button" class="big" onclick="showPage('books')">📚 COURSE BOOKS</button>
+<p>All Grade 1 - 9 resources are OPEN. Choose below:</p>
+<button type="button" class="big" onclick="showPage('lesson')">📝 LESSON PLANS - All Classes</button>
+<button type="button" class="big" onclick="showPage('scheme')">📅 SCHEMES OF WORK - Term 1,2,3</button>
+<button type="button" class="big" onclick="showPage('exam')">📝 EXAM MAKER - Grade / Subject / Strand / Sub-Strand</button>
+<button type="button" class="big" onclick="showPage('resources')">📂 RESOURCES - Designs & Templates</button>
+<button type="button" class="big" onclick="showPage('books')">📚 COURSE BOOKS - Grade 1-9</button>
 </section>
 
-<section id="lesson" style="display:none"><h3>📝 Lesson Plan</h3>
-<label>Class:</label><select id="lpClass"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<label>Subject:</label><input id="lpSubject" placeholder="e.g Mathematics">
-<label>Topic:</label><input id="lpTopic" placeholder="e.g Numbers">
+<!-- LESSON PLAN -->
+<section id="lesson" style="display:none"><h3>📝 Lesson Plan Generator - All Classes</h3>
+<label>1. Grade / Class:</label>
+<select id="lpClass"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<label>2. Subject:</label><select id="lpSubject"></select>
+<label>3. Strand:</label><select id="lpStrand"></select>
+<label>4. Sub-Strand:</label><select id="lpSub"></select>
+<label>Topic:</label><input id="lpTopic" placeholder="e.g Numbers - Place Value">
 <button type="button" class="big" onclick="genLesson()">GENERATE LESSON PLAN</button>
 <div id="lpOut"></div></section>
 
-<section id="scheme" style="display:none"><h3>📅 Scheme of Work</h3>
-<label>Class:</label><select><option>Grade 1</option><option>Grade 4</option><option>Grade 7</option><option>Grade 9</option></select>
-<label>Subject:</label><input placeholder="e.g English">
-<button type="button" class="big" onclick="alert('Scheme generated! 13 Weeks - CBC Aligned')">GENERATE SCHEME</button></section>
+<!-- SCHEME -->
+<section id="scheme" style="display:none"><h3>📅 Scheme of Work - All Classes</h3>
+<label>1. Grade:</label><select id="schClass"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<label>2. Subject:</label><select id="schSubject"></select>
+<label>3. Term:</label><select><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<button type="button" class="big" onclick="genScheme()">GENERATE SCHEME - 13 WEEKS</button>
+<div id="schOut"></div></section>
 
-<section id="exam" style="display:none"><h3>📝 Exam Maker - CBC Curriculum Design</h3>
-<label>Class:</label><select id="exClass" onchange="updateSubjects()"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<label>Subject:</label><select id="exSubject"></select>
-<label>Strand:</label><select id="exTopic"></select>
+<!-- EXAM MAKER - GRADE / SUBJECT / STRAND / SUB-STRAND -->
+<section id="exam" style="display:none"><h3>📝 Exam Maker - Follows CBC Curriculum Design</h3>
+<label>1. GRADE / CLASS:</label>
+<select id="exClass" onchange="updateExSubjects()"><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<label>2. SUBJECT:</label><select id="exSubject" onchange="updateExStrands()"></select>
+<label>3. STRAND:</label><select id="exStrand" onchange="updateExSubs()"></select>
+<label>4. SUB-STRAND:</label><select id="exSub"></select>
+<label>Term:</label><select id="exTerm"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Number of Questions:</label><select id="exNum"><option value="10">10 Questions</option><option value="20">20 Questions</option><option value="30">30 Questions</option></select>
 <button type="button" class="big" onclick="makeExam()">GENERATE EXAM</button>
 <div id="examOut"></div></section>
 
-<section id="resources" style="display:none"><h3>📂 Resources</h3><p>• CBC Curriculum Designs<br>• Lesson Plan Templates<br>• Schemes Templates</p>
-<button type="button" class="big" onclick="window.open('https://wa.me/254712378189?text=I%20want%20Resources','_blank')">GET ON WHATSAPP</button></section>
+<!-- RESOURCES -->
+<section id="resources" style="display:none"><h3>📂 Resources - All Classes</h3>
+<p>• CBC Curriculum Designs - Grade 1-9<br>• Lesson Plan Templates - KICD Format<br>• Schemes Templates - Term 1,2,3<br>• Report Card Templates<br>• Learner Progress Records</p>
+<button type="button" class="big" onclick="window.open('https://wa.me/254712378189?text=I%20want%20Free%20Resources','_blank')">GET ON WHATSAPP</button></section>
 
-<section id="books" style="display:none"><h3>📚 Course Books - Tap To Order</h3>
-<label>Filter:</label><select id="gradeFilter" onchange="renderBooks()"><option value="All">All Classes</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
-<div class="grid" id="bookGrid"></div></section>
+<!-- BOOKS -->
+<section id="books" style="display:none"><h3>📚 Course Books - All Classes Grade 1-9</h3>
+<label>Filter by Class:</label><select id="gradeFilter" onchange="renderBooks()"><option value="All">All Classes</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option></select>
+<label>Filter by Subject:</label><select id="subjectFilter" onchange="renderBooks()"><option value="All">All Subjects</option></select>
+<div class="grid" id="bookGrid"></div>
+<p style="text-align:center">Pay: Paybill <b>400200</b> Account <b>1120152</b> - 100/= per book</p></section>
 </div>
 
 <script>
-function showPage(id){
-var secs=document.querySelectorAll('#mainContent section');
-for(var i=0;i<secs.length;i++){secs[i].style.display='none';}
-document.getElementById(id).style.display='block';
-window.scrollTo(0,0);
-}
-function requestPrompt(){
-var p=document.getElementById('phoneInput').value;
-if(!p){alert('Enter your phone number first');return;}
-window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, send prompt to: '+p),'_blank');
-alert('Request sent! We will initiate prompt from Co-op Till App.');
-}
-function unlockSite(){
-var c=document.getElementById('code').value.trim().toUpperCase();
-if(c==='CBE100'||c==='LOY100'||c==='CBE-TERM1'||c==='TEST123'||c==='FREE2026'){
-document.getElementById('lockScreen').style.display='none';
-document.getElementById('mainContent').style.display='block';
-showPage('home');
-alert('UNLOCKED! Welcome to Main Page!');
-}else{
-alert('Wrong code. Pay 100/= to Paybill 400200 Acc 1120152');
-}
-}
-function genLesson(){
-var c=document.getElementById('lpClass').value;
-var s=document.getElementById('lpSubject').value||'Subject';
-var t=document.getElementById('lpTopic').value||'Topic';
-document.getElementById('lpOut').innerHTML='<h4>'+c+' - '+s+' - '+t+'</h4><p>Competency: Communication<br>Strand: '+t+'<br>Introduction: ...<br>Development: ...<br>Conclusion: ...</p>';
-}
-var subjects={"Grade 1":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],"Grade 2":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],"Grade 3":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts","Hygiene"],"Grade 4":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],"Grade 5":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],"Grade 6":["English","Kiswahili","Mathematics","Science & Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene"],"Grade 7":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],"Grade 8":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education"],"Grade 9":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts & Sports","Health Education","Computer Science"]};
-var topics={"English":["Listening & Speaking","Reading","Grammar","Writing"],"Kiswahili":["Kusikiliza","Kusoma","Sarufi","Kuandika"],"Mathematics":["Numbers","Measurement","Geometry","Algebra"],"Integrated Science":["Investigation","Living Things","Matter","Energy"],"Social Studies":["People","Culture","Resources","Governance"],"Science & Technology":["Living Things","Matter","Energy"],"Pre-Technical Studies":["Communication","Materials","Tools"],"Agriculture":["Crop Production","Livestock","Soil"],"Computer Science":["Computer Systems","Coding","Internet Safety"]};
-var allBooks=[];
-for(var g in subjects){for(var i=0;i<subjects[g].length;i++){allBooks.push({grade:g,subject:subjects[g][i]});}}
-function renderBooks(){
-var f=document.getElementById('gradeFilter').value;
-var html='';
-for(var i=0;i<allBooks.length;i++){
-if(f==='All'||allBooks[i].grade===f){
-html+='<div class="card"><b>'+allBooks[i].subject+'</b><br><small>'+allBooks[i].grade+'</small><br><button type="button" class="big" onclick="orderBook(\''+allBooks[i].subject+' '+allBooks[i].grade+'\')">TAP TO ORDER - 100/=</button></div>';
-}
-}
-document.getElementById('bookGrid').innerHTML=html;
-}
-function orderBook(n){window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, I want Book: '+n),'_blank');}
-function updateSubjects(){
-var c=document.getElementById('exClass').value;
-var h='';
-for(var i=0;i<subjects[c].length;i++){h+='<option>'+subjects[c][i]+'</option>';}
-document.getElementById('exSubject').innerHTML=h;
-updateTopics();
-}
-function updateTopics(){
-var s=document.getElementById('exSubject').value;
-var t=topics[s]||["Strand 1","Strand 2","Strand 3"];
-var h='';
-for(var i=0;i<t.length;i++){h+='<option>'+t[i]+'</option>';}
-document.getElementById('exTopic').innerHTML=h;
-}
+// ---------- NAV / LOCK ----------
+function showPage(id){var secs=document.querySelectorAll('#mainContent section');for(var i=0;i<secs.length;i++){secs[i].style.display='none';}document.getElementById(id).style.display='block';window.scrollTo(0,0);}
+function requestPrompt(){var p=document.getElementById('phoneInput').value;if(!p){alert('Enter your phone number first');return;}window.open('https://wa.me/254712378189?text='+encodeURIComponent('Hi CBE HUB, send prompt to: '+p+' for 100/= Paybill 400200'),'_blank');alert('Request sent! We will initiate prompt from Co-op Till App.');}
+function unlockSite(){var c=document.getElementById('code').value.trim().toUpperCase();if(c==='CBE100'||c==='LOY100'||c==='CBE-TERM1'||c==='TEST123'||c==='FREE2026'){document.getElementById('lockScreen').style.display='none';document.getElementById('mainContent').style.display='block';showPage('home');alert('UNLOCKED! Welcome to Main Page!');}else{alert('Wrong code. Pay 100/= to Paybill 400200 Acc 1120152');}}
+
+// ---------- DATA - ALL CLASSES ----------
+var GRADE_SUBJECTS={
+"Grade 1":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
+"Grade 2":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts"],
+"Grade 3":["English","Kiswahili","Mathematics","CRE","Environmental Activities","Creative Arts","Hygiene and Nutrition"],
+"Grade 4":["English","Kiswahili","Mathematics","Science and Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene and Nutrition"],
+"Grade 5":["English","Kiswahili","Mathematics","Science and Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene and Nutrition"],
+"Grade 6":["English","Kiswahili","Mathematics","Science and Technology","Social Studies","CRE","Agriculture","Creative Arts","Hygiene and Nutrition"],
+"Grade 7":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts and Sports","Health Education"],
+"Grade 8":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts and Sports","Health Education"],
+"Grade 9":["English","Kiswahili","Mathematics","Integrated Science","Social Studies","CRE","Pre-Technical Studies","Agriculture","Creative Arts and Sports","Health Education","Computer Science"]
+};
+
+// STRANDS PER SUBJECT
+var STRANDS={
+"English":["Listening and Speaking","Reading","Grammar in Use","Writing","Comprehension"],
+"Kiswahili":["Kusikiliza na Kuzungumza","Kusoma","Sarufi","Kuandika","Ufahamu"],
+"Mathematics":["Numbers","Measurement","Geometry","Algebra","Data Handling"],
+"Integrated Science":["Scientific Investigation","Living Things and Their Environment","Matter","Energy","Earth and Space"],
+"Science and Technology":["Living Things","Matter","Energy","Earth and Space","Scientific Investigation"],
+"Social Studies":["People and Population","Culture and Heritage","Natural Resources","Governance and Leadership","Economic Activities"],
+"CRE":["Creation","The Bible","Christian Living","Church History"],
+"Agriculture":["Crop Production","Livestock Production","Soil and Water Conservation","Agricultural Economics"],
+"Pre-Technical Studies":["Communication","Materials and Tools","Technical Drawing","Entrepreneurship"],
+"Creative Arts":["Visual Arts","Performing Arts","Music","Sports"],
+"Creative Arts and Sports":["Visual Arts","Performing Arts","Music","Physical Education and Sports"],
+"Environmental Activities":["Natural Environment","Social Environment","Health and Safety"],
+"Hygiene and Nutrition":["Personal Hygiene","Food and Nutrition","Health and Safety"],
+"Health Education":["Personal Health","Disease Prevention","Nutrition and Health","First Aid"],
+"Computer Science":["Computer Systems","Data Handling","Coding and Programming","Internet and Safety"]
+};
+
+// SUB-STRANDS PER STRAND
+var SUBS={
+"Listening and Speaking":["Listening for Information","Pronunciation - Vowel Sounds","Conversation","Story Telling","Oral Presentation"],
+"Reading":["Reading Fluency","Vocabulary","Reading Comprehension","Extensive Reading"],
+"Grammar in Use":["Nouns","Pronouns","Verbs","Adjectives","Tenses","Prepositions","Conjunctions"],
+"Writing":["Handwriting","Punctuation","Paragraph Writing","Creative Writing","Functional Writing"],
+"Comprehension":["Literal Comprehension","Inferential Comprehension","Critical Thinking"],
+"Kusikiliza na Kuzungumza":["Kusikiliza Habari","Matamshi","Mazungumzo","Hadithi"],
+"Kusoma":["Kusoma kwa Ufasaha","Msamiati","Ufahamu wa Kusoma"],
+"Sarufi":["Nomino","Vitenzi","Vivumishi","Ny akati"],
+"Kuandika":["Mwandiko","Alama za Uakifishaji","Insha","Barua"],
+"Ufahamu":["Ufahamu wa Kusikiliza","Ufahamu wa Kusoma"],
+"Numbers":["Whole Numbers","Fractions","Decimals","Place Value","Operations - Addition","Operations - Subtraction","Operations - Multiplication","Operations - Division","Integers"],
+"Measurement":["Length","Mass","Capacity","Time","Money","Perimeter","Area","Volume"],
+"Geometry":["Shapes - 2D","Shapes - 3D","Angles","Lines","Position and Direction","Symmetry"],
+"Algebra":["Patterns","Algebraic Expressions","Equations","Inequalities"],
+"Data Handling":["Data Collection","Bar Graphs","Pictographs","Probability","Mean, Mode, Median"],
+"Scientific Investigation":["Observation","Hypothesis","Experimentation","Recording Data","Conclusion"],
+"Living Things and Their Environment":["Plants","Animals","Human Body Systems","Ecosystem","Environment Conservation"],
+"Living Things":["Plants","Animals","Human Body"],
+"Matter":["States of Matter","Properties of Matter","Mixtures","Acids and Bases"],
+"Energy":["Heat Energy","Light Energy","Sound Energy","Electricity","Magnetism","Force"],
+"Earth and Space":["Solar System","Weather and Climate","Rocks and Soil","Water Cycle"],
+"People and Population":["Population Growth","Settlement","Migration","Family"],
+"Culture and Heritage":["Kenyan Communities","Cultural Practices","National Symbols","Heritage Sites"],
+"Natural Resources":["Water Resources","Forests","Minerals","Wildlife"],
+"Governance and Leadership":["Constitution","Government","Leadership","Rights and Responsibilities"],
+"Economic Activities":["Trade","Transport","Agriculture","Industry"],
+"Creation":["God the Creator","Human Beings","Environment"],
+"The Bible":["Old Testament","New Testament","Bible Stories","Teachings of Jesus"],
+"Christian Living":["Prayer","Love and Forgiveness","Honesty","Service"],
+"Church History":["Early Church","Missionaries in Kenya","Church Today"],
+"Crop Production":["Land Preparation","Planting","Crop Management","Harvesting","Storage"],
+"Livestock Production":["Types of Livestock","Feeding","Housing","Health and Diseases"],
+"Soil and Water Conservation":["Soil Erosion","Water Harvesting","Mulching","Terracing"],
+"Agricultural Economics":["Marketing","Budgeting","Record Keeping"],
+"Communication":["Listening Skills","Speaking Skills","Technical Communication"],
+"Materials and Tools":["Wood","Metal","Plastic","Hand Tools","Safety"],
+"Technical Drawing":["Lines and Lettering","Scale Drawing","Orthographic Projection"],
+"Entrepreneurship":["Business Ideas","Marketing","Book Keeping"],
+"Visual Arts":["Drawing","Painting","Modelling","Collage"],
+"Performing Arts":["Drama","Dance","Poetry"],
+"Music":["Singing","Playing Instruments","Rhythm","Composing"],
+"Sports":["Athletics","Ball Games","Gymnastics"],
+"Physical Education and Sports":["Athletics","Ball Games","Fitness"],
+"Natural Environment":["Weather","Plants","Animals","Water"],
+"Social Environment":["Family","School","Community","Safety"],
+"Health and Safety":["Cleanliness","Accidents","First Aid"],
+"Personal Hygiene":["Body Cleanliness","Clothing","Oral Health"],
+"Food and Nutrition":["Balanced Diet","Food Groups","Food Hygiene"],
+"Personal Health":["Body Care","Exercise","Rest"],
+"Disease Prevention":["Common Diseases","Hygiene","Immunization"],
+"Nutrition and Health":["Balanced Diet","Deficiency Diseases"],
+"First Aid":["Wounds","Burns","Choking","Fractures"],
+"Computer Systems":["Parts of Computer","Hardware","Software","Storage"],
+"Coding and Programming":["Introduction to Coding","Scratch","Algorithms"],
+"Internet and Safety":["Internet Use","Cyber Safety","Email"]
+};
+
+function getStrands(subject){return STRANDS[subject]||["Strand 1 - Foundations","Strand 2 - Application","Strand 3 - Competency Tasks"];}
+function getSubs(strand){return SUBS[strand]||["Sub-Strand 1","Sub-Strand 2","Sub-Strand 3"];}
+function fillSelect(id,arr){var el=document.getElementById(id);var h='';for(var i=0;i<arr.length;i++){h+='<option>'+arr[i]+'</option>';}el.innerHTML=h;}
+
+// ---------- LESSON PLAN ----------
+function updateLP(){var g=document.getElementById('lpClass').value;fillSelect('lpSubject',GRADE_SUBJECTS[g]);updateLPStrands();}
+function updateLPStrands(){var s=document.getElementById('lpSubject').value;fillSelect('lpStrand',getStrands(s));updateLPSubs();}
+function updateLPSubs(){var st=document.getElementById('lpStrand').value;fillSelect('lpSub',getSubs(st));}
+function genLesson(){var g=document.getElementById('lpClass').value;var s=document.getElementById('lpSubject').value;var st=document.getElementById('lpStrand').value;var sub=document.getElementById('lpSub').value;var t=document.getElementById('lpTopic').value||sub;document.getElementById('lpOut').innerHTML='<div class="exam-paper"><h4>'+g+' - '+s+'</h4><p><b>Strand:</b> '+st+'<br><b>Sub-Strand:</b> '+sub+'<br><b>Topic:</b> '+t+'<br><b>Learning Outcome:</b> By end of lesson learner should be able to '+t.toLowerCase()+'<br><b>Introduction (5 min):</b> Recap + Oral questions<br><b>Development (25 min):</b> Guided practice, group work, examples on '+sub+'<br><b>Conclusion (5 min):</b> Summary + Assessment<br><b>Assessment:</b> Oral / Written questions on '+sub+'</p></div>';}
+
+// ---------- SCHEME ----------
+function updateSch(){var g=document.getElementById('schClass').value;fillSelect('schSubject',GRADE_SUBJECTS[g]);}
+function genScheme(){var g=document.getElementById('schClass').value;var s=document.getElementById('schSubject').value;var h='<div class="exam-paper"><h4>'+g+' - '+s+' - Scheme - 13 Weeks</h4>';for(var w=1;w<=13;w++){h+='<p><b>Week '+w+':</b> '+getStrands(s)[(w-1)%getStrands(s).length]+' - '+getSubs(getStrands(s)[(w-1)%getStrands(s).length])[0]+'</p>';}h+='</div>';document.getElementById('schOut').innerHTML=h;}
+
+// ---------- EXAM MAKER ----------
+function updateExSubjects(){var g=document.getElementById('exClass').value;fillSelect('exSubject',GRADE_SUBJECTS[g]);updateExStrands();}
+function updateExStrands(){var s=document.getElementById('exSubject').value;fillSelect('exStrand',getStrands(s));updateExSubs();}
+function updateExSubs(){var st=document.getElementById('exStrand').value;fillSelect('exSub',getSubs(st));}
 function makeExam(){
-var c=document.getElementById('exClass').value;
+var g=document.getElementById('exClass').value;
 var s=document.getElementById('exSubject').value;
-var t=document.getElementById('exTopic').value;
-var h='<h3>'+c+' - '+s+' EXAM</h3><p>Strand: '+t+'</p>';
-for(var i=1;i<=10;i++){h+='<p><b>'+i+'.</b> Question '+i+'<br>A. ___ B. ___ C. ___ D. ___</p>';}
+var st=document.getElementById('exStrand').value;
+var sub=document.getElementById('exSub').value;
+var term=document.getElementById('exTerm').value;
+var num=parseInt(document.getElementById('exNum').value);
+var h='<div class="exam-paper"><h3 style="text-align:center">'+g+' - '+s+' EXAM</h3><p style="text-align:center"><b>'+term+'</b> | Time: 1hr 30mins | 40 Marks</p><p><b>Strand:</b> '+st+'<br><b>Sub-Strand:</b> '+sub+'<br><b>Instructions:</b> Answer all questions. Follows CBC Curriculum Design.</p>';
+h+='<h4>SECTION A: Multiple Choice ('+num+' Marks)</h4>';
+for(var i=1;i<=num;i++){h+='<p><b>'+i+'.</b> ['+sub+'] Question '+i+' on '+st+' - '+sub+'<br>A. ________ &nbsp; B. ________ &nbsp; C. ________ &nbsp; D. ________ &nbsp; (1mk)</p>';}
+h+='<h4>SECTION B: Written (10 Marks)</h4><p><b>'+(num+1)+'.</b> Explain '+sub+' and give two examples. (5mks)</p><p><b>'+(num+2)+'.</b> Practical / Competency Task on '+st+' - '+sub+' (5mks)</p>';
+h+='<p style="text-align:center">--- END --- CBE HUB KENYA | Paybill 400200 Acc 1120152 | WhatsApp 0712 378 189</p></div>';
 document.getElementById('examOut').innerHTML=h;
 }
-renderBooks();
-updateSubjects();
-</script>
-</body>
-</html>
+
+// ---------- BOOKS ----------
+var allBooks=[];
+for(var g in GRADE_SUBJECTS){for(var i=0;i<GRADE_SUBJECTS[g].length;i++){allBooks.push({grade:g,subject:GRADE_SUBJECTS[g][i]});}}
+function fillSubjectFilter(){var uniq=[];for(var i=0;i<allBooks.length;i++){if(uniq.indexOf(allBooks[i].subject)===-1){uniq.push(allBook
