@@ -8,7 +8,8 @@
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f4f7f4;color:#222}
 header{background:#0b6e2f;color:#fff;padding:18px 15px;text-align:center}
-header h1{margin:0;font-size:26px} header p{margin:5px 0 0;opacity:.9}
+header h1{margin:0;font-size:26px}
+header p{margin:5px 0 0;opacity:.9}
 nav{display:flex;gap:8px;justify-content:center;padding:10px;background:#fff;position:sticky;top:0;flex-wrap:wrap}
 nav button{border:1px solid #0b6e2f;background:#fff;color:#0b6e2f;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 nav button.active{background:#0b6e2f;color:#fff}
@@ -22,11 +23,7 @@ select,input{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;fon
 table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
 th,td{border:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}
 th{background:#0b6e2f;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pill{background:#e8f5e9;padding:12px;border-radius:10px;text-align:center;font-weight:bold}
-a{color:#0b6e2f}
 footer{text-align:center;padding:20px;color:#666;font-size:13px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -42,9 +39,8 @@ footer{text-align:center;padding:20px;color:#666;font-size:13px}
 </nav>
 <div class="container">
 <div id="home">
-<div class="card"><h2>Karibu Mwalimu! 👋</h2><p>Make your CBE Scheme of Work in 2 minutes. Print or save as PDF.</p><button type="button" class="btn" onclick="goMaker()">Start Making Scheme →</button></div>
-</div>
-<div id="maker" style="display:none">
+<div class="card"><h2>Karibu Mwalimu! 👋</h2><p>Make your CBE Scheme in 2 minutes. Print or save as PDF.</p><button type="button" class="btn" onclick="goMaker()">Start Making Scheme →</button></div>
+</div><div id="maker" style="display:none">
 <div class="card">
 <h2>📝 Scheme of Work Maker</h2>
 <label>School Name</label><input id="school" placeholder="e.g. Muruka">
@@ -54,14 +50,32 @@ footer{text-align:center;padding:20px;color:#666;font-size:13px}
 <label>Subject</label>
 <select id="subject"><option>English</option><option>Kiswahili</option><option>Mathematics</option><option>Integrated Science</option><option>Science & Technology</option><option>Social Studies</option><option>CRE</option><option>IRE</option><option>HRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts & Sports</option><option>Health Education</option><option>Physical Education</option><option>Indigenous Language</option><option>Kenyan Sign Language</option><option>Business Studies</option><option>Computer Science</option></select>
 <label>Term</label><select id="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
-<label>Lessons per Week (Optional - Choose)</label>
+<label>Lessons per Week (Optional)</label>
 <select id="lessonsPerWeek"><option value="1">1 Lesson per Week</option><option value="2">2 Lessons per Week</option><option value="3" selected>3 Lessons per Week</option><option value="4">4 Lessons per Week</option><option value="5">5 Lessons per Week</option><option value="6">6 Lessons per Week</option></select>
 <button type="button" class="btn" onclick="generate()">Generate Scheme of Work</button>
 <button type="button" class="btn btn2" onclick="window.print()">🖨️ Print / Save as PDF</button>
 </div>
 <div id="output"></div>
-</div>
-<div id="resources" style="display:none"><div class="card"><h2>📚 Learning Resources</h2><p>✅ <a href="https://www.kicd.ac.ke" target="_blank">KICD</a><br>✅ <a href="https://www.educationcloud.co.ke" target="_blank">Kenya Education Cloud</a><br>✅ <a href="https://www.knec.ac.ke" target="_blank">KNEC</a></p></div></div>
-<div id="books" style="display:none"><div class="card"><h2>📖 Course Books</h2><p>KICD approved books. Search on KICD Booklist.</p></div></div>
-</div>
-<footer>CBE Hub Kenya - Mwalimu • Litein, Kenya 🇰
+</div><script>
+function show(id,btn){
+document.getElementById('home').style.display=id==='home'?'block':'none';
+document.getElementById('maker').style.display=id==='maker'?'block':'none';
+document.getElementById('resources').style.display=id==='resources'?'block':'none';
+document.getElementById('books').style.display=id==='books'?'block':'none';
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+window.scrollTo(0,0);
+}
+function goMaker(){
+show('maker',document.querySelectorAll('nav button')[1]);
+}
+const strands={English:["Listening & Speaking","Reading","Grammar","Writing","Comprehension"],Kiswahili:["Kusikiliza na Kuzungumza","Kusoma","Sarufi","Kuandika"],Mathematics:["Numbers","Measurement","Geometry","Algebra","Data Handling"],default:["Introduction","Core Concepts","Practical Activities","Assessment","Revision"]};
+function generate(){
+let g=document.getElementById('grade').value;
+let s=document.getElementById('subject').value;
+let t=document.getElementById('term').value;
+let school=document.getElementById('school').value||"________ School";
+let teacher=document.getElementById('teacher').value||"________";
+let lpw=parseInt(document.getElementById('lessonsPerWeek').value)||3;
+let topics=strands
+<div id="resources" style="display:none"><div class="card"><h2>📚 Learning Resources</h2><p>
