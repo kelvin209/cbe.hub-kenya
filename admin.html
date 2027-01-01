@@ -1,54 +1,77 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CBE ADMIN - Codes</title>
-<style>body{font-family:Arial;padding:20px;background:#f4f6f8;text-align:center}h1{color:#0a7a42}button{width:100%;padding:18px;background:#0a7a42;color:#fff;border:none;border-radius:10px;font-size:20px;font-weight:bold;margin:10px 0}button.copy{background:#25D366}button.reset{background:#c62828}input{width:100%;padding:15px;font-size:22px;text-align:center;border:3px solid #0a7a42;border-radius:10px;box-sizing:border-box}table{width:100%;background:#fff;border-collapse:collapse;margin-top:15px}td,th{border:1px solid #ddd;padding:8px;font-size:14px}</style>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - CBE Hub Kenya</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<h1>🔐 CBE ADMIN</h1>
-<p>Only you open this page. Don't share this link.</p>
-<h2>Next Code To Give:</h2>
-<input id="nextCode" readonly>
-<button onclick="generateNext()">🎁 GENERATE NEXT CODE</button>
-<button class="copy" onclick="copyCode()">📋 COPY CODE & SEND ON WHATSAPP</button>
-<p>Last Given: <b id="count">0 / 50000</b></p>
+<header>
+<h1>🔐 ADMIN - CBE HUB</h1>
+<p>Manage Your Site | Mwalimu Only</p>
+</header>
 
-<h3>History - Codes You Already Gave</h3>
-<table><tr><th>#</th><th>Code</th><th>Name / Phone</th></tr><tbody id="list"></tbody></table>
-<input id="personName" placeholder="Type name / phone of person who paid, then tap Generate">
-<br><br>
-<button class="reset" onclick="if(confirm('Reset all? Start from 0 again?')){localStorage.removeItem('cbe_admin_count');localStorage.removeItem('cbe_admin_list');location.reload()}">RESET (Start Again)</button>
+<nav>
+<button onclick="window.location.href='index.html'">← Back Home</button>
+<button class="active">Admin</button>
+</nav>
+
+<div class="container">
+<div class="card" id="lockCard">
+<h2>Enter Admin Code</h2>
+<p>Ingiza code yako ya admin kuendelea.</p>
+<label>Admin Code</label>
+<input type="password" id="code" placeholder="Enter code">
+<button class="btn" onclick="unlock()">Unlock Admin</button>
+<p><small>Default code: CBE100 - Badilisha baadaye kwa security</small></p>
+</div>
+
+<div class="card" id="adminPanel" style="display:none">
+<h2>Welcome Mwalimu! 👋</h2>
+<p>Uko ndani ya Admin Panel.</p>
+<div class="grid">
+<div class="pill">👥 Users<br><small>0 Teachers</small></div>
+<div class="pill">📚 Resources<br><small>Manage Files</small></div>
+<div class="pill">📝 Schemes<br><small>Viewed</small></div>
+<div class="pill">💰 Payments<br><small>CBE100</small></div>
+</div>
+<br>
+<label>Add New Resource Title</label>
+<input id="resTitle" placeholder="e.g. Grade 7 Maths Notes Term 1">
+<label>Resource Link (Google Drive / PDF link)</label>
+<input id="resLink" placeholder="https://...">
+<button class="btn" onclick="addResource()">Add Resource</button>
+<div id="resList"></div>
+<br>
+<button class="btn btn2" onclick="window.location.href='index.html'">Go to Main Site →</button>
+</div>
+</div>
+
+<footer>CBE Hub Kenya - Mwalimu • Admin Only 🇰🇪</footer>
 
 <script>
-var letters="ABCDEFGHJKLMNPQRSTUVWXYZ";
-function build(num){var a=letters[(num*7+11)%24];var b=(num*3+7)%10;return "CBE-"+String(num).padStart(5,'0')+"-"+a+b;}
-function getCount(){return parseInt(localStorage.getItem('cbe_admin_count')||'0');}
-function show(){
- var c=getCount();
- var next=build(c+1);
- document.getElementById('nextCode').value=next;
- document.getElementById('count').innerText=c+" / 50000";
- var list=JSON.parse(localStorage.getItem('cbe_admin_list')||'[]');
- var h='';
- for(var i=list.length-1;i>=0;i--){h+='<tr><td>'+(i+1)+'</td><td><b>'+list[i].code+'</b></td><td>'+list[i].name+'</td></tr>';}
- document.getElementById('list').innerHTML=h;
+function unlock(){
+  let c=document.getElementById('code').value;
+  if(c==="CBE100"){
+    document.getElementById('lockCard').style.display='none';
+    document.getElementById('adminPanel').style.display='block';
+  } else {
+    alert('Wrong code! Jaribu tena.');
+  }
 }
-function generateNext(){
- var name=document.getElementById('personName').value||'No name';
- var c=getCount()+1;
- var code=build(c);
- var list=JSON.parse(localStorage.getItem('cbe_admin_list')||'[]');
- list.push({code:code,name:name});
- localStorage.setItem('cbe_admin_list',JSON.stringify(list));
- localStorage.setItem('cbe_admin_count',c);
- document.getElementById('personName').value='';
- show();
- alert('Give this code: '+code+'\nFor: '+name);
+function addResource(){
+  let t=document.getElementById('resTitle').value;
+  let l=document.getElementById('resLink').value;
+  if(!t || !l){ alert('Weka Title na Link kwanza'); return; }
+  let div=document.createElement('div');
+  div.className='card';
+  div.innerHTML='<b>'+t+'</b><br><a href="'+l+'" target="_blank">Open Resource →</a>';
+  document.getElementById('resList').appendChild(div);
+  document.getElementById('resTitle').value='';
+  document.getElementById('resLink').value='';
+  alert('Resource added! (Kwa sasa inaonekana hapa tu)');
 }
-function copyCode(){
- var code=document.getElementById('nextCode').value;
- navigator.clipboard.writeText("Hi, your CBE HUB unique code is: "+code+" . Enter it on https://kelvin209.github.io/cbe.hub-kenya/ to open. Do not share.");
- alert('Copied! Now paste in WhatsApp: '+code);
-}
-show();
 </script>
-</body></html>
+</body>
+</html>
