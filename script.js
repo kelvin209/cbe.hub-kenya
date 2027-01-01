@@ -30,14 +30,30 @@ function generate(){
 
   let topics=strands[s] || strands.default;
 
-  let html=`<div class="card"><h2>SCHEME OF WORK - ${s} - Grade ${g} - ${t}</h2><p><b>School:</b> ${school} | <b>Teacher:</b> ${teacher}</p><table><tr><th>Wk</th><th>Strand / Sub-Strand</th><th>Learning Outcomes</th><th>Activities</th><th>Resources</th><th>Assessment</th></tr>`;
+  let html=`<div class="card"><h2>SCHEME OF WORK - ${s} - Grade ${g} - ${t}</h2><p><b>School:</b> ${school} | <b>Teacher:</b> ${teacher}</p><table><tr><th>Wk</th><th>Strand / Sub-Strand</th><th>Learning Outcomes</th><th>Learning Experience</th><th>Resources</th><th>Assessment</th></tr>`;
 
   for(let i=1;i<=13;i++){
     let topic=topics[(i-1)%topics.length];
-    html+=`<tr><td>${i}</td><td>${topic} - Lesson ${i}</td><td>By the end, learner should be able to ${topic.toLowerCase()} as per CBE design.</td><td>Discussion, group work, practical, Q&A</td><td>Course book, charts, digital resources</td><td>Observation, oral Qs, written exercise, rubric</td></tr>`;
+    html+=`<tr>
+    <td>${i}</td>
+    <td>${topic} - Lesson ${i}</td>
+    <td>
+      <b>1. Knowledge:</b> Learner to identify / explain ${topic.toLowerCase()} as per CBE design.<br>
+      <b>2. Skill:</b> Learner to demonstrate / apply ${topic.toLowerCase()} in practical activities.<br>
+      <b>3. Attitude:</b> Learner to appreciate / show positive attitude towards ${topic.toLowerCase()}.
+    </td>
+    <td>
+      <b>1.</b> Introduction - Teacher introduces ${topic.toLowerCase()}, learners discuss prior knowledge.<br>
+      <b>2.</b> Guided Learning - Teacher demonstrates, learners observe and practise in groups.<br>
+      <b>3.</b> Independent Practice - Learners apply skills individually / in pairs on given tasks.<br>
+      <b>4.</b> Application & Sharing - Learners present work, solve real-life problems and get feedback.
+    </td>
+    <td>Course book, charts, digital resources</td>
+    <td>Observation, oral Qs, written exercise, rubric</td>
+    </tr>`;
   }
 
-  html+=`</table><p><i>Based on KICD CBE Curriculum Design. Edit to fit your school timetable. Competencies: Communication, Critical Thinking, Creativity, Collaboration, Digital Literacy.</i></p></div>`;
+  html+=`</table><p><i>Based on KICD CBE Curriculum Design. Learning Outcomes: Knowledge, Skill, Attitude. Learning Experience: 4 steps based on Knowledge & Skills only.</i></p></div>`;
 
   document.getElementById('output').innerHTML=html;
   document.getElementById('output').scrollIntoView({behavior:'smooth'});
