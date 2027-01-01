@@ -54,33 +54,14 @@ footer{text-align:center;padding:20px;color:#666;font-size:13px}
 <label>Subject</label>
 <select id="subject"><option>English</option><option>Kiswahili</option><option>Mathematics</option><option>Integrated Science</option><option>Science & Technology</option><option>Social Studies</option><option>CRE</option><option>IRE</option><option>HRE</option><option>Agriculture</option><option>Pre-Technical Studies</option><option>Creative Arts & Sports</option><option>Health Education</option><option>Physical Education</option><option>Indigenous Language</option><option>Kenyan Sign Language</option><option>Business Studies</option><option>Computer Science</option></select>
 <label>Term</label><select id="term"><option>Term 1</option><option>Term 2</option><option>Term 3</option></select>
+<label>Lessons per Week (Optional - Choose)</label>
+<select id="lessonsPerWeek"><option value="1">1 Lesson per Week</option><option value="2">2 Lessons per Week</option><option value="3" selected>3 Lessons per Week</option><option value="4">4 Lessons per Week</option><option value="5">5 Lessons per Week</option><option value="6">6 Lessons per Week</option></select>
 <button type="button" class="btn" onclick="generate()">Generate Scheme of Work</button>
 <button type="button" class="btn btn2" onclick="window.print()">🖨️ Print / Save as PDF</button>
 </div>
 <div id="output"></div>
 </div>
-<div id="resources" style="display:none"><div class="card"><h2>📚 Learning Resources</h2><p>✅ <a href="https://www.kicd.ac.ke" target="_blank">KICD</a><br>✅ <a href="https://www.educationcloud.co.ke" target="_blank">Kenya Education Cloud</a><br>✅ <a href="https://www.knec.ac.ke" target="_blank">Kenya Education Cloud</a></p></div></div>
+<div id="resources" style="display:none"><div class="card"><h2>📚 Learning Resources</h2><p>✅ <a href="https://www.kicd.ac.ke" target="_blank">KICD</a><br>✅ <a href="https://www.educationcloud.co.ke" target="_blank">Kenya Education Cloud</a><br>✅ <a href="https://www.knec.ac.ke" target="_blank">KNEC</a></p></div></div>
 <div id="books" style="display:none"><div class="card"><h2>📖 Course Books</h2><p>KICD approved books. Search on KICD Booklist.</p></div></div>
 </div>
-<footer>CBE Hub Kenya - Mwalimu • Litein, Kenya 🇰🇪</footer>
-<script>
-function show(id,btn){['home','maker','resources','books'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0);}
-function goMaker(){var b=document.querySelectorAll('nav button')[1];show('maker',b);}
-const strands={English:["Listening & Speaking","Reading","Grammar","Writing","Comprehension"],Kiswahili:["Kusikiliza na Kuzungumza","Kusoma","Sarufi","Kuandika"],Mathematics:["Numbers","Measurement","Geometry","Algebra","Data Handling"],default:["Introduction","Core Concepts","Practical Activities","Assessment","Revision"]};
-function generate(){
-let g=document.getElementById('grade').value, s=document.getElementById('subject').value, t=document.getElementById('term').value;
-let school=document.getElementById('school').value||"________ School", teacher=document.getElementById('teacher').value||"________";
-let topics=strands[s]||strands.default;
-let html=`<div class="card"><h2>SCHEME OF WORK - ${s} - Grade ${g} - ${t}</h2><p><b>School:</b> ${school} | <b>Teacher:</b> ${teacher}</p><table><tr><th>Wk</th><th>Strand / Sub-Strand</th><th>Learning Outcomes</th><th>Learning Experience</th><th>Resources</th><th>Assessment</th></tr>`;
-for(let i=1;i<=13;i++){let topic=topics[(i-1)%topics.length];
-html+=`<tr><td>${i}</td><td>${topic} - Lesson ${i}</td>
-<td><b>1. Knowledge Based:</b> By the end, learner should be able to identify / explain ${topic.toLowerCase()}.<br><br><b>2. Skill Based:</b> Learner should be able to demonstrate / apply ${topic.toLowerCase()} in practical tasks.<br><br><b>3. Attitude Based:</b> Learner should appreciate / show positive attitude towards ${topic.toLowerCase()}.</td>
-<td><b>1.</b> Learners discuss in pairs/groups what they already know about ${topic.toLowerCase()} and share their ideas.<br><br><b>2.</b> Learners explore / investigate ${topic.toLowerCase()} in groups using charts, books, real objects and discuss findings.<br><br><b>3.</b> Learners practise / apply knowledge and skills by doing tasks, role play, drawing, solving problems individually or in pairs.<br><br><b>4.</b> Learners present their work, compare answers, reflect on what they have learnt and relate it to real life.</td>
-<td>Course book, charts, digital resources</td><td>Observation, oral Qs, written exercise, rubric</td></tr>`;}
-html+=`</table><p><i>Learning Outcomes: 3 - Knowledge, Skill, Attitude. Learning Experience: 4 - Learner-Centred, Based on Knowledge & Skills only.</i></p></div>`;
-document.getElementById('output').innerHTML=html;
-document.getElementById('output').scrollIntoView({behavior:'smooth'});
-}
-</script>
-</body>
-</html>
+<footer>CBE Hub Kenya - Mwalimu • Litein, Kenya 🇰
